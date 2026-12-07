@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Illustration of professional packing with bubble wrap and tape">
+  <defs>
+    <linearGradient id="pk-box" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0ab72"/><stop offset="1" stop-color="#a8743f"/></linearGradient>
+  </defs>
+  <ellipse cx="200" cy="262" rx="170" ry="15" fill="#000" opacity=".18"/>
+  <!-- open box -->
+  <path d="M110 150h180v105H110Z" fill="url(#pk-box)"/>
+  <path d="M110 150 80 110h120l10 40Z" fill="#d9a26b"/>
+  <path d="M290 150l30-40H200l-10 40Z" fill="#c8915a"/>
+  <path d="M190 150h20v105h-20Z" fill="#ffc857"/>
+  <!-- items peeking -->
+  <rect x="140" y="120" width="34" height="44" rx="6" fill="#ffffff"/>
+  <path d="M146 130h22M146 140h22M146 150h14" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M222 112c0-10 8-18 18-18s18 8 18 18v40h-36Z" fill="#5fa8ff" opacity=".7"/>
+  <!-- bubble wrap -->
+  <g fill="#ffffff" opacity=".85">
+    <circle cx="120" cy="140" r="6"/><circle cx="132" cy="134" r="6"/><circle cx="270" cy="140" r="6"/><circle cx="282" cy="132" r="6"/>
+  </g>
+  <!-- label -->
+  <rect x="226" y="190" width="50" height="34" rx="3" fill="#ffffff"/>
+  <path d="M238 200l6-6 6 6M244 194v20" stroke="#0b1f3a" stroke-width="3" fill="none"/>
+  <path d="M256 214h14" stroke="#ff7a1a" stroke-width="3"/>
+  <!-- tape dispenser -->
+  <g transform="translate(300 200)">
+    <circle cx="30" cy="30" r="24" fill="#ff7a1a"/>
+    <circle cx="30" cy="30" r="10" fill="#0b1f3a"/>
+    <path d="M30 6h40v10H44Z" fill="#1b3a66"/>
+  </g>
+  <!-- stars -->
+  <g fill="#ffc857"><path d="M70 70l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/><path d="M330 70l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></g>
+</svg>

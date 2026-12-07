@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Design Tokens — Konnect Movers & Packers
+   Theme: Deep Navy (trust) + Cardboard Orange (moving boxes / energy)
+   ========================================================================== */
+:root {
+  /* Brand colours */
+  --clr-primary: #ff7a1a;          /* cardboard orange */
+  --clr-primary-600: #e9650a;
+  --clr-primary-100: #fff1e6;
+  --clr-secondary: #0b1f3a;        /* deep navy */
+  --clr-secondary-800: #12294b;
+  --clr-secondary-700: #1b3a66;
+  --clr-accent: #ffc857;           /* packing-tape yellow */
+  --clr-cardboard: #c8915a;
+  --clr-cardboard-dark: #a8743f;
+  --clr-success: #22c55e;
+  --clr-danger: #ef4444;
+
+  /* Neutrals */
+  --clr-white: #ffffff;
+  --clr-bg: #f7f8fc;
+  --clr-surface: #ffffff;
+  --clr-border: #e5e8f0;
+  --clr-text: #1d2433;
+  --clr-text-muted: #5b6478;
+  --clr-text-light: #c7cfdf;
+
+  /* Gradients */
+  --grad-primary: linear-gradient(135deg, #ff9a3c 0%, #ff7a1a 50%, #f45d00 100%);
+  --grad-dark: linear-gradient(135deg, #0b1f3a 0%, #12294b 55%, #1b3a66 100%);
+  --grad-hero: radial-gradient(1200px 600px at 85% 20%, rgba(255, 122, 26, .18), transparent 60%),
+               radial-gradient(900px 500px at 10% 90%, rgba(27, 58, 102, .55), transparent 60%),
+               linear-gradient(160deg, #071629 0%, #0b1f3a 50%, #12294b 100%);
+
+  /* Typography */
+  --ff-heading: "Outfit", system-ui, sans-serif;
+  --ff-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --fs-xs: .78rem;
+  --fs-sm: .9rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.35rem;
+  --fs-xl: clamp(1.6rem, 2.4vw, 2rem);
+  --fs-2xl: clamp(2rem, 3.6vw, 2.9rem);
+  --fs-3xl: clamp(2.4rem, 5.5vw, 4.2rem);
+
+  /* Spacing */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --section-py: clamp(4rem, 9vw, 7rem);
+
+  /* Layout */
+  --container: 1200px;
+  --header-h: 78px;
+
+  /* Radius & shadow */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-full: 999px;
+  --shadow-sm: 0 2px 8px rgba(11, 31, 58, .06);
+  --shadow: 0 10px 30px rgba(11, 31, 58, .08);
+  --shadow-lg: 0 25px 60px rgba(11, 31, 58, .16);
+  --shadow-glow: 0 12px 35px rgba(255, 122, 26, .38);
+
+  /* Motion */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --ease-bounce: cubic-bezier(.34, 1.56, .64, 1);
+  --t-fast: .2s;
+  --t: .35s;
+  --t-slow: .7s;
+}

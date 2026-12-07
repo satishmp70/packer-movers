@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 110" role="img" aria-label="Konnect moving truck">
+  <defs>
+    <linearGradient id="tr-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9a3c"/>
+      <stop offset="1" stop-color="#ea5f00"/>
+    </linearGradient>
+    <linearGradient id="tr-cab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dfe5ef"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="112" cy="100" rx="100" ry="6" fill="#000" opacity=".25"/>
+  <!-- cargo -->
+  <rect x="6" y="10" width="140" height="70" rx="6" fill="url(#tr-body)"/>
+  <rect x="6" y="10" width="140" height="10" rx="5" fill="#fff" opacity=".18"/>
+  <path d="M6 66h140v8a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6Z" fill="#0b1f3a" opacity=".25"/>
+  <!-- logo on cargo -->
+  <g transform="translate(22 28)">
+    <path d="M14 0 28 8 14 16 0 8Z" fill="#ffd2a6"/>
+    <path d="M0 8 14 16v16L0 24Z" fill="#fff"/>
+    <path d="M28 8 14 16v16l14-8Z" fill="#ffe3c7"/>
+  </g>
+  <text x="58" y="47" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="17" fill="#fff">KONNECT</text>
+  <text x="58" y="60" font-family="Arial, sans-serif" font-weight="700" font-size="6.4" letter-spacing="1" fill="#0b1f3a">PACKERS AND MOVERS</text>
+  <!-- cab -->
+  <path d="M148 30h34c4 0 7 2 9 5l14 19c2 2 3 5 3 8v12a6 6 0 0 1-6 6h-54Z" fill="url(#tr-cab)"/>
+  <path d="M156 37h24c2 0 3 1 4 2l11 15h-39Z" fill="#0b1f3a"/>
+  <path d="M160 40h18l9 11h-27Z" fill="#5fa8ff" opacity=".55"/>
+  <rect x="152" y="58" width="10" height="3" rx="1.5" fill="#94a3b8"/>
+  <rect x="200" y="64" width="8" height="6" rx="2" fill="#ffc857"/>
+  <rect x="146" y="74" width="62" height="6" rx="3" fill="#0b1f3a"/>
+  <!-- wheels -->
+  <g fill="#1d2433">
+    <circle cx="40" cy="84" r="14"/><circle cx="178" cy="84" r="14"/>
+  </g>
+  <g fill="#94a3b8">
+    <circle cx="40" cy="84" r="6"/><circle cx="178" cy="84" r="6"/>
+  </g>
+  <g fill="#e2e8f0">
+    <circle cx="40" cy="84" r="2.4"/><circle cx="178" cy="84" r="2.4"/>
+  </g>
+</svg>

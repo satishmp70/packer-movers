@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Illustration of a car carrier transporting a car">
+  <ellipse cx="200" cy="250" rx="185" ry="14" fill="#000" opacity=".18"/>
+  <!-- carrier -->
+  <rect x="30" y="196" width="270" height="14" rx="4" fill="#1b3a66"/>
+  <path d="M30 150h270v10H30Z" fill="#ff7a1a"/>
+  <g stroke="#ff7a1a" stroke-width="6"><path d="M50 160v36M120 160v36M190 160v36M260 160v36"/></g>
+  <path d="M300 130h42c6 0 10 3 13 8l15 22c2 3 3 6 3 10v30a6 6 0 0 1-6 6h-67Z" fill="#ffffff"/>
+  <path d="M310 140h30c2 0 4 1 5 3l11 18h-46Z" fill="#5fa8ff" opacity=".6"/>
+  <rect x="362" y="186" width="10" height="7" rx="2" fill="#ffc857"/>
+  <!-- car on top -->
+  <path d="M70 148c0-10 4-18 14-22l26-12c8-4 16-6 26-6h44c10 0 18 4 24 10l18 18c10 2 18 6 18 14v-2Z" fill="#ef4444"/>
+  <path d="M112 118h30v22h-50Z M150 118h28c4 0 8 2 11 5l15 17h-54Z" fill="#cbe3ff"/>
+  <circle cx="104" cy="148" r="12" fill="#1d2433"/><circle cx="104" cy="148" r="5" fill="#94a3b8"/>
+  <circle cx="210" cy="148" r="12" fill="#1d2433"/><circle cx="210" cy="148" r="5" fill="#94a3b8"/>
+  <!-- wheels -->
+  <g fill="#1d2433"><circle cx="70" cy="222" r="18"/><circle cx="114" cy="222" r="18"/><circle cx="330" cy="222" r="18"/></g>
+  <g fill="#94a3b8"><circle cx="70" cy="222" r="7"/><circle cx="114" cy="222" r="7"/><circle cx="330" cy="222" r="7"/></g>
+  <!-- bike -->
+  <g transform="translate(220 90)" stroke="#0b1f3a" stroke-width="4" fill="none">
+    <circle cx="10" cy="40" r="12"/><circle cx="60" cy="40" r="12"/>
+    <path d="M10 40 28 18h22l10 22M28 18l8 22M46 10h10"/>
+  </g>
+</svg>

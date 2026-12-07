@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Illustration of a mover carrying a box up a ramp into a truck">
+  <defs>
+    <linearGradient id="ld-box" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0ab72"/><stop offset="1" stop-color="#a8743f"/></linearGradient>
+    <linearGradient id="ld-truck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ea5f00"/></linearGradient>
+  </defs>
+  <ellipse cx="200" cy="262" rx="185" ry="14" fill="#000" opacity=".18"/>
+  <!-- truck body (open rear) -->
+  <rect x="190" y="70" width="170" height="150" rx="6" fill="url(#ld-truck)"/>
+  <rect x="200" y="80" width="150" height="130" rx="3" fill="#12294b"/>
+  <!-- boxes inside -->
+  <g fill="url(#ld-box)">
+    <rect x="290" y="150" width="54" height="56" rx="2"/><rect x="236" y="166" width="48" height="40" rx="2"/><rect x="296" y="100" width="44" height="48" rx="2"/>
+  </g>
+  <g fill="#ffc857"><rect x="312" y="150" width="9" height="56"/><rect x="255" y="166" width="9" height="40"/><rect x="313" y="100" width="9" height="48"/></g>
+  <!-- open door -->
+  <path d="M190 72 150 86v128l40 6Z" fill="#e9650a"/>
+  <rect x="186" y="210" width="178" height="12" rx="3" fill="#0b1f3a"/>
+  <!-- ramp -->
+  <path d="M200 214 90 256h18l96-34Z" fill="#94a3b8"/>
+  <path d="M110 248l8-3M130 241l8-3M150 233l8-3M170 226l8-3" stroke="#64748b" stroke-width="3"/>
+  <!-- wheels -->
+  <g fill="#1d2433"><circle cx="230" cy="234" r="20"/><circle cx="330" cy="234" r="20"/></g>
+  <g fill="#94a3b8"><circle cx="230" cy="234" r="8"/><circle cx="330" cy="234" r="8"/></g>
+  <!-- mover carrying box -->
+  <g transform="translate(118 140)">
+    <path d="M14 66 4 104h10l12-30 8 30h10l-8-40Z" fill="#0b1f3a"/>
+    <rect x="8" y="22" width="30" height="46" rx="8" fill="#ff7a1a"/>
+    <rect x="8" y="40" width="30" height="5" fill="#ffc857"/>
+    <circle cx="22" cy="10" r="11" fill="#c68642"/>
+    <path d="M10 6a12 12 0 0 1 24 0h6v4H10Z" fill="#0b1f3a"/>
+    <rect x="30" y="10" width="40" height="36" rx="2" fill="url(#ld-box)"/>
+    <rect x="46" y="10" width="8" height="36" fill="#ffc857"/>
+    <path d="M34 30h16M34 40h14" stroke="#c68642" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- stack waiting -->
+  <g fill="url(#ld-box)"><rect x="24" y="214" width="50" height="42" rx="2"/><rect x="30" y="176" width="40" height="38" rx="2"/></g>
+  <g fill="#ffc857"><rect x="44" y="214" width="9" height="42"/><rect x="46" y="176" width="8" height="38"/></g>
+</svg>
