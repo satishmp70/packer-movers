@@ -5,12 +5,31 @@
  *  - Quick quote bar on the home page just links here via GET params.
  */
 (function () {
+  const digits = v => v.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
+  // All same digit (9999999999), or a straight run (9876543210 / 6789012345)
+  const fakeNumber = n => /^(\d)\1{9}$/.test(n) || "01234567890123456789".includes(n) || "98765432109876543210".includes(n);
   const RULES = {
     required: v => v.trim() !== "" || "This field is required",
-    phone: v => /^[+]?[\d\s-]{10,15}$/.test(v.trim()) || "Enter a valid phone number",
+    name: v => /^[A-Za-z\u0900-\u097F .'-]{2,60}$/.test(v.trim()) || "Enter your name (letters only)",
+    phone: v => {
+      const n = digits(v);
+      if (!n) return "Enter your mobile number";
+      if (/^0/.test(v.trim()) && n.length !== 10) return "Enter a 10-digit mobile number";
+      if (n.length < 10) return `Mobile number must be 10 digits (${n.length} entered)`;
+      if (n.length > 10) return "Mobile number must be 10 digits";
+      if (!/^[6-9]/.test(n)) return "Mobile number must start with 6, 7, 8 or 9";
+      if (fakeNumber(n)) return "Please enter your real mobile number";
+      return true;
+    },
     email: v => v.trim() === "" || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || "Enter a valid email address",
-    future: v => !v || v >= today() || "Choose today or a future date"
+    place: v => v.trim().length >= 3 || "Enter at least 3 letters",
+    differs: (v, f) => v.trim().toLowerCase() !== (f.form.from?.value || "").trim().toLowerCase() || "Moving to can't be the same as moving from",
+    future: v => !v || v >= today() || "Choose today or a future date",
+    soon: v => !v || v <= inDays(365) || "Choose a date within the next year",
+    km: v => v === "" || (/^\d+$/.test(v) && +v >= 1 && +v <= 3000) || "Enter a distance between 1 and 3000 km",
+    max500: v => v.length <= 500 || `Keep it under 500 characters (${v.length} now)`
   };
+  const inDays = n => { const d = new Date(); d.setDate(d.getDate() + n); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().split("T")[0]; };
 
   // Local (not UTC) YYYY-MM-DD, so "today" is correct in IST before 5:30 am
   const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().split("T")[0]; };
@@ -19,7 +38,7 @@
     const rules = (field.dataset.validate || "").split(" ").filter(Boolean);
     const errorEl = field.closest(".form-group")?.querySelector(".form-error");
     for (const r of rules) {
-      const res = RULES[r](field.value);
+      const res = RULES[r](field.value, field);
       if (res !== true) {
         field.classList.add("is-invalid");
         field.setAttribute("aria-invalid", "true");
@@ -46,6 +65,8 @@
     const endpoint = KM.config.formEndpoint;
     const data = Object.fromEntries(new FormData(form).entries());
     data.services = new FormData(form).getAll("services").join(", ");
+    data.estimate = estimateFor(form)?.text || "";
+    form._lead = data;
     if (!endpoint) {
       // Demo mode — no backend configured yet.
       console.info("[Konnect] Quote request (demo mode):", data);
@@ -59,6 +80,33 @@
     });
     const out = await res.json().catch(() => ({}));
     if (!res.ok || !out.ok) throw new Error(out.error || "Submission failed");
+  }
+
+  const ADDON_FOR = { "Bike transportation": "bike", "Car transportation": "car" };
+  function estimateFor(form) {
+    const fd = new FormData(form);
+    const addons = fd.getAll("services").map(s => ADDON_FOR[s]).filter(Boolean);
+    return KM.estimate ? KM.estimate(fd.get("size"), Number(fd.get("distance")) || 15, addons) : null;
+  }
+
+  // Enquiry goes to the chosen branch's WhatsApp; no WhatsApp set / unknown branch → head office (leadWhatsapp)
+  function waNumber(branchId) {
+    const b = (KM.config.branches || []).find(x => x.id === branchId);
+    const num = (b?.whatsapp || "").replace(/\D/g, "").slice(-10);
+    return num.length === 10 ? "91" + num : (KM.config.leadWhatsapp || KM.config.whatsapp);
+  }
+
+  function waLink(d) {
+    const lines = [
+      "*New shifting enquiry (website)*",
+      `Name: ${d.name}`, `Phone: ${d.phone}`, d.email && `Email: ${d.email}`,
+      d.type && `Move type: ${d.type}`, `From: ${d.from}`, `To: ${d.to}`, `Date: ${d.date}`,
+      `Property size: ${(d.size || "").toUpperCase()}`, d.distance && `Distance: ${d.distance} km`,
+      d.services && `Services: ${d.services}`, d.branch && `Branch: ${(KM.config.branches || []).find(x => x.id === d.branch)?.name || d.branch}`,
+      d.estimate && `Estimated budget: ${d.estimate} (final after site visit)`,
+      d.message && `Message: ${d.message}`
+    ].filter(Boolean);
+    return `https://wa.me/${waNumber(d.branch)}?text=${encodeURIComponent(lines.join("\n"))}`;
   }
 
   function multiStep(form) {
@@ -89,27 +137,39 @@
     prevBtn.addEventListener("click", () => show(current - 1));
 
     form.addEventListener("input", e => { if (e.target.matches(".is-invalid")) validateField(e.target); });
+
+    const estOut = form.querySelector("[data-quote-estimate]");
+    const showEstimate = () => {
+      if (!estOut) return;
+      const est = estimateFor(form);
+      estOut.textContent = est ? `${est.text} (approx.)` : "Select property size";
+    };
+    form.addEventListener("input", showEstimate);
+    form.addEventListener("change", showEstimate);
     form.addEventListener("focusout", e => { if (e.target.matches("[data-validate]") && e.target.value) validateField(e.target); });
 
-    form.addEventListener("submit", async e => {
+    // Enquiry goes to the chosen branch on WhatsApp AND by email (api/quote.js).
+    form.addEventListener("submit", e => {
       e.preventDefault();
       if (!validateScope(steps[current])) return;
-      const original = submitBtn.innerHTML;
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending…';
-      try {
-        await submit(form);
-        form.hidden = true;
-        success.classList.add("is-visible");
-        const name = form.querySelector('[name="name"]').value.split(" ")[0];
-        success.querySelector("[data-name]").textContent = name;
-        success.scrollIntoView({ behavior: "smooth", block: "center" });
-      } catch (err) {
-        KM.effects.toast("Sorry, something went wrong. Please call us instead.");
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = original;
-      }
+      const fd = new FormData(form);
+      const data = Object.fromEntries(fd.entries());
+      data.services = fd.getAll("services").join(", ");
+      data.estimate = estimateFor(form)?.text || "";
+      const link = waLink(data);
+      window.open(link, "_blank", "noopener");
+      // Email in the background; keepalive lets it finish even if the page is left
+      if (KM.config.formEndpoint) fetch(KM.config.formEndpoint, {
+        method: "POST", keepalive: true,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, page: location.href })
+      }).catch(() => {});
+      form.hidden = true;
+      success.classList.add("is-visible");
+      success.querySelector("[data-name]").textContent = data.name.split(" ")[0];
+      const wa = success.querySelector("[data-wa-send]");
+      if (wa) { wa.href = link; wa.hidden = false; success.querySelector("[data-wa-note]").hidden = false; }
+      success.scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
     // Prefill from quick-quote params
@@ -128,7 +188,7 @@
     if (date) date.min = today();
 
     if (success) success.querySelector("[data-reset]")?.addEventListener("click", () => {
-      form.reset(); form.hidden = false; success.classList.remove("is-visible"); show(0);
+      form.reset(); showEstimate(); form.hidden = false; success.classList.remove("is-visible"); show(0);
     });
 
     show(0);
@@ -148,8 +208,42 @@
     });
   }
 
+  // Block wrong characters as the user types or pastes:
+  //   data-only="phone"  → digits, + (only at start), spaces; max 10 digits after +91/0
+  //   data-only="digits" → digits only
+  //   data-only="name"   → letters (English/Hindi), space, . ' -
+  const FILTERS = {
+    phone: v => {
+      let out = v.replace(/[^\d+ ]/g, "").replace(/(?!^)\+/g, "");
+      const prefix = out.match(/^(\+91|91(?=\d{11})|0)\s*/)?.[0] || "";
+      const rest = out.slice(prefix.length).replace(/\D/g, "").slice(0, 10);
+      return prefix + rest;
+    },
+    digits: v => v.replace(/\D/g, "").slice(0, 4),
+    name: v => v.replace(/[^A-Za-z\u0900-\u097F .'-]/g, "")
+  };
+  function restrictInputs(root) {
+    root.querySelectorAll("[data-only]").forEach(el => {
+      const f = FILTERS[el.dataset.only];
+      if (!f) return;
+      el.addEventListener("input", () => {
+        const clean = f(el.value);
+        if (el.dataset.only === "phone" && digits(clean).length === 10) setTimeout(() => validateField(el));
+        if (clean !== el.value) {
+          el.value = clean;
+          const err = el.closest(".form-group")?.querySelector(".form-error");
+          if (err && !el.classList.contains("is-invalid")) {
+            err.textContent = el.dataset.only === "name" ? "Only letters allowed" : "Only numbers allowed";
+            clearTimeout(el._t); el._t = setTimeout(() => { if (!el.classList.contains("is-invalid")) err.textContent = ""; }, 2000);
+          }
+        }
+      });
+    });
+  }
+
   KM.quoteForm = {
     init() {
+      document.querySelectorAll("[data-quote-form], [data-simple-form]").forEach(restrictInputs);
       document.querySelectorAll("[data-quote-form]").forEach(multiStep);
       document.querySelectorAll("[data-simple-form]").forEach(simple);
       const quick = document.querySelector("[data-quick-quote] [name='date']");

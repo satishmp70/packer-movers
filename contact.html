@@ -105,7 +105,7 @@
           <h2>Get in Touch</h2>
           <p>Call, WhatsApp or email us anytime. We're available 24 hours.</p>
           <div class="contact-info__item"><i class="fa-solid fa-phone"></i><div><strong>Call Us</strong><a href="tel:+918779671701">+91 87796 71701</a></div></div>
-          <div class="contact-info__item"><i class="fa-brands fa-whatsapp"></i><div><strong>WhatsApp</strong><a href="https://wa.me/918779671701" target="_blank" rel="noopener">Chat instantly</a></div></div>
+          <div class="contact-info__item"><i class="fa-brands fa-whatsapp"></i><div><strong>WhatsApp</strong><a href="https://wa.me/917775999941" target="_blank" rel="noopener">Chat instantly</a></div></div>
           <div class="contact-info__item"><i class="fa-solid fa-envelope"></i><div><strong>Email</strong><a href="mailto:info@konnectpackers.com">info@konnectpackers.com</a></div></div>
           <div class="contact-info__item"><i class="fa-solid fa-location-dot"></i><div><strong>Head Office · Virar</strong><span>Shop No.2, Tulsi CHS, Near Central Bank, Agashi Road, Virar West, Vasai-Virar, Maharashtra 401303</span></div></div>
           <div class="contact-info__item"><i class="fa-solid fa-clock"></i><div><strong>Office Hours</strong><span>24 Hours</span></div></div>
@@ -141,17 +141,17 @@
               <div class="form-grid">
                 <div class="form-group">
                   <label class="form-label" for="f-from">Moving from *</label>
-                  <div class="input-icon"><i class="fa-solid fa-location-dot"></i><input id="f-from" name="from" class="form-control" placeholder="e.g. Andheri West" data-validate="required"></div>
+                  <div class="input-icon"><i class="fa-solid fa-location-dot"></i><input id="f-from" name="from" class="form-control" maxlength="80" placeholder="e.g. Andheri West" data-validate="required place"></div>
                   <span class="form-error"></span>
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="f-to">Moving to *</label>
-                  <div class="input-icon"><i class="fa-solid fa-flag-checkered"></i><input id="f-to" name="to" class="form-control" placeholder="e.g. Thane West" data-validate="required"></div>
+                  <div class="input-icon"><i class="fa-solid fa-flag-checkered"></i><input id="f-to" name="to" class="form-control" maxlength="80" placeholder="e.g. Thane West" data-validate="required place differs"></div>
                   <span class="form-error"></span>
                 </div>
                 <div class="form-group form-group--full">
                   <label class="form-label" for="f-date">Preferred moving date *</label>
-                  <div class="input-icon"><i class="fa-solid fa-calendar-days"></i><input id="f-date" type="date" name="date" class="form-control" data-validate="required future"></div>
+                  <div class="input-icon"><i class="fa-solid fa-calendar-days"></i><input id="f-date" type="date" name="date" class="form-control" data-validate="required future soon"></div>
                   <span class="form-error"></span>
                 </div>
               </div>
@@ -182,6 +182,15 @@
                     <option value="goregaon">Goregaon</option><option value="andheri">Andheri</option><option value="santacruz">Santacruz</option><option value="dadar">Dadar</option>
                   </select>
                 </div>
+                <div class="form-group">
+                  <label class="form-label" for="f-distance">Approx. distance (km)</label>
+                  <input id="f-distance" type="text" name="distance" data-only="digits" class="form-control" inputmode="numeric" placeholder="e.g. 15 within Mumbai" data-validate="km">
+                  <span class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <span class="form-label">Estimated budget</span>
+                  <p class="form-control" data-quote-estimate aria-live="polite" style="display:flex;align-items:center;font-weight:700;color:var(--clr-primary)">Select property size</p>
+                </div>
                 <div class="form-group form-group--full">
                   <span class="form-label">Services needed</span>
                   <div class="checks">
@@ -200,22 +209,23 @@
               <div class="form-grid">
                 <div class="form-group">
                   <label class="form-label" for="f-name">Full name *</label>
-                  <div class="input-icon"><i class="fa-solid fa-user"></i><input id="f-name" name="name" class="form-control" autocomplete="name" placeholder="Your name" data-validate="required"></div>
+                  <div class="input-icon"><i class="fa-solid fa-user"></i><input id="f-name" name="name" data-only="name" class="form-control" autocomplete="name" maxlength="60" placeholder="Your name" data-validate="required name"></div>
                   <span class="form-error"></span>
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="f-phone">Phone *</label>
-                  <div class="input-icon"><i class="fa-solid fa-phone"></i><input id="f-phone" type="tel" name="phone" class="form-control" autocomplete="tel" placeholder="+91 98xxx xxxxx" data-validate="required phone"></div>
+                  <div class="input-icon"><i class="fa-solid fa-phone"></i><input id="f-phone" type="tel" name="phone" data-only="phone" class="form-control" autocomplete="tel" maxlength="15" inputmode="tel" placeholder="+91 98xxx xxxxx" data-validate="required phone"></div>
                   <span class="form-error"></span>
                 </div>
                 <div class="form-group form-group--full">
                   <label class="form-label" for="f-email">Email</label>
-                  <div class="input-icon"><i class="fa-solid fa-envelope"></i><input id="f-email" type="email" name="email" class="form-control" autocomplete="email" placeholder="you@example.com" data-validate="email"></div>
+                  <div class="input-icon"><i class="fa-solid fa-envelope"></i><input id="f-email" type="email" name="email" class="form-control" autocomplete="email" maxlength="100" placeholder="you@example.com" data-validate="email"></div>
                   <span class="form-error"></span>
                 </div>
                 <div class="form-group form-group--full">
                   <label class="form-label" for="f-msg">Anything else we should know?</label>
-                  <textarea id="f-msg" name="message" class="form-control" placeholder="Floor, lift availability, special or fragile items, etc."></textarea>
+                  <textarea id="f-msg" name="message" class="form-control" maxlength="500" placeholder="Floor, lift availability, special or fragile items, etc." data-validate="max500"></textarea>
+                  <span class="form-error"></span>
                 </div>
               </div>
             </fieldset>
@@ -230,7 +240,8 @@
           <div class="form-success" role="status">
             <div class="form-success__icon"><i class="fa-solid fa-check"></i></div>
             <h3>Thank you, <span data-name></span>!</h3>
-            <p>Your request is in. Your shifting consultant will call you shortly with your quote.</p>
+            <p data-wa-note hidden>Your details and estimate are ready in WhatsApp: tap <b>Send</b> to send them to our branch. If WhatsApp didn't open, use the button below.</p>
+            <a class="btn btn--primary" data-wa-send href="#" target="_blank" rel="noopener" hidden style="margin-top:1rem"><i class="fa-brands fa-whatsapp"></i> Open WhatsApp</a>
             <button type="button" class="btn btn--outline" data-reset style="margin-top:1.5rem">Submit another request</button>
           </div>
         </div>
@@ -415,7 +426,7 @@
         </div>
       </div>
     </footer>
-    <a class="fab fab--whatsapp" href="https://wa.me/918779671701?text=Hi%20Konnect%20Packers%20And%20Movers%2C%20I%20need%20a%20quote%20for%20shifting." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <a class="fab fab--whatsapp" href="https://wa.me/917775999941?text=Hi%20Konnect%20Packers%20And%20Movers%2C%20I%20need%20a%20quote%20for%20shifting." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
     <button class="fab fab--top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
     <div class="toast" id="toast" role="status" aria-live="polite"><i class="fa-solid fa-circle-check"></i><span></span></div>
 
