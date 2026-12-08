@@ -89,7 +89,7 @@
   transition: transform var(--t) var(--ease-bounce), background var(--t), color var(--t);
 }
 .feature:hover .feature__icon { transform: rotateY(180deg); background: var(--clr-primary); color: #fff; }
-.feature h4 { font-size: var(--fs-md); margin-bottom: .3rem; }
+.feature h3 { font-size: var(--fs-md); margin-bottom: .3rem; }
 .feature p { font-size: var(--fs-sm); }
 .section--dark .feature__icon { background: rgba(255,122,26,.14); }
 
@@ -159,7 +159,7 @@
   display: grid; place-items: center; font-family: var(--ff-heading); font-weight: 700; color: #fff;
   background: var(--grad-dark); border: 3px solid var(--clr-primary-100);
 }
-.testimonial__author h4 { font-size: var(--fs-base); }
+.testimonial__author h3 { font-size: var(--fs-base); }
 .testimonial__author span { font-size: var(--fs-xs); color: var(--clr-text-muted); }
 .slider__controls { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 2rem; }
 .slider__btn {

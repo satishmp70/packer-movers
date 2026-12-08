@@ -116,8 +116,8 @@
 }
 .footer__top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 3rem; padding-block: 5rem 3rem; position: relative; }
 .footer__about p { color: var(--clr-text-light); margin: 1.2rem 0 1.5rem; font-size: var(--fs-sm); }
-.footer h4 { color: #fff; font-size: var(--fs-md); margin-bottom: 1.3rem; position: relative; padding-bottom: .7rem; }
-.footer h4::after { content: ""; position: absolute; left: 0; bottom: 0; width: 36px; height: 3px; border-radius: 3px; background: var(--grad-primary); }
+.footer h3 { color: #fff; font-size: var(--fs-md); margin-bottom: 1.3rem; position: relative; padding-bottom: .7rem; }
+.footer h3::after { content: ""; position: absolute; left: 0; bottom: 0; width: 36px; height: 3px; border-radius: 3px; background: var(--grad-primary); }
 .footer__links li + li { margin-top: .65rem; }
 .footer__links a { font-size: var(--fs-sm); display: inline-flex; align-items: center; gap: .5rem; transition: color var(--t-fast), transform var(--t-fast); }
 .footer__links a::before { content: "\f054"; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: .6rem; color: var(--clr-primary); }

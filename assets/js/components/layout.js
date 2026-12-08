@@ -95,19 +95,19 @@
           ${social ? `<div class="social">${social}</div>` : ""}
         </div>
         <div>
-          <h4>Quick Links</h4>
+          <h3>Quick Links</h3>
           <ul class="footer__links">
             ${NAV.map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join("")}
           </ul>
         </div>
         <div>
-          <h4>Our Services</h4>
+          <h3>Our Services</h3>
           <ul class="footer__links">
             ${KM.SERVICES.map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join("")}
           </ul>
         </div>
         <div>
-          <h4>Head Office</h4>
+          <h3>Head Office</h3>
           <ul class="footer__contact">
             <li><i class="fa-solid fa-location-dot"></i><span>${c.address}</span></li>
             <li><i class="fa-solid fa-phone"></i><a href="${c.phoneHref}">${c.phone}</a></li>

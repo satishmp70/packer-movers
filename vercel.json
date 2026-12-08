@@ -1,1 +1,7 @@
-{ "cleanUrls": true, "trailingSlash": false }
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.konnectpackers.com" }], "destination": "https://konnectpackers.com/:path*", "permanent": true }
+  ]
+}

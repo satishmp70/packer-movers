@@ -89,8 +89,8 @@
   .footer__about, .footer__top > div:last-child { grid-column: 1 / -1; text-align: center; }
   .footer__about p { margin: 1rem auto 1.2rem; max-width: 340px; }
   .footer__about .social { justify-content: center; }
-  .footer h4 { margin-bottom: 1rem; font-size: var(--fs-base); }
-  .footer__top > div:last-child h4::after { left: 50%; transform: translateX(-50%); }
+  .footer h3 { margin-bottom: 1rem; font-size: var(--fs-base); }
+  .footer__top > div:last-child h3::after { left: 50%; transform: translateX(-50%); }
   .footer__links li + li { margin-top: .5rem; }
   .footer__links a { font-size: .85rem; }
   .footer__contact { display: grid; gap: .8rem; justify-items: center; }
