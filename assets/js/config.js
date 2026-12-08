@@ -68,6 +68,9 @@ KM.config = {
    */
   formEndpoint: "/api/quote",
 
+  /** Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX". Empty = no tracking script is loaded. */
+  ga4Id: "",
+
   /** WhatsApp number that receives quote details + estimate from the contact form */
   leadWhatsapp: "917775999941"
 };

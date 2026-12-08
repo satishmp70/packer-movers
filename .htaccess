@@ -7,6 +7,18 @@ RewriteEngine On
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://konnectpackers.com%{REQUEST_URI} [L,R=301]
+# Old WordPress URLs -> new pages (keep in sync with vercel.json and _redirects)
+RewriteRule ^about-us/?$ /about [L,R=301]
+RewriteRule ^contact-us/?$ /contact [L,R=301]
+RewriteRule ^our-services/?$ /services [L,R=301]
+RewriteRule ^home-shifting-services/?$ /home-shifting-mumbai [L,R=301]
+RewriteRule ^office-shifting-services/?$ /office-shifting-mumbai [L,R=301]
+RewriteRule ^packing-and-unpacking-services/?$ /packing-and-unpacking-mumbai [L,R=301]
+RewriteRule ^loading-and-unloading-services/?$ /loading-and-unloading-mumbai [L,R=301]
+RewriteRule ^bike-transportation-services/?$ /bike-transportation-mumbai [L,R=301]
+RewriteRule ^car-transportation-services/?$ /car-transportation-mumbai [L,R=301]
+RewriteRule ^(author|category)/ / [L,R=301]
+RewriteRule ^wp-sitemap.*\.xml$ /sitemap.xml [L,R=301]
 # /index.html -> /
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
 RewriteRule ^index\.html$ / [L,R=301]

@@ -37,11 +37,11 @@
 .eyebrow {
   display: inline-flex; align-items: center; gap: .55rem;
   padding: .4rem 1rem; border-radius: var(--radius-full);
-  background: var(--clr-primary-100); color: var(--clr-primary);
+  background: var(--clr-primary-100); color: var(--clr-primary-text);
   font-family: var(--ff-heading); font-weight: 600; font-size: var(--fs-xs);
   text-transform: uppercase; letter-spacing: .16em;
 }
-.section--dark .eyebrow, .hero .eyebrow, .page-hero .eyebrow { background: rgba(255,122,26,.14); }
+.section--dark .eyebrow, .hero .eyebrow, .page-hero .eyebrow { background: rgba(255,122,26,.14); color: var(--clr-primary); }
 
 /* ---------- Service card (3D tilt) ---------- */
 .tilt { transform-style: preserve-3d; transition: transform .15s linear; will-change: transform; }

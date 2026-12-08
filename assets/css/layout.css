@@ -65,7 +65,7 @@
   transition: color var(--t-fast), background var(--t-fast);
 }
 .nav__link:hover { color: var(--clr-primary); }
-.nav__link.is-active { color: var(--clr-primary); background: var(--clr-primary-100); }
+.nav__link.is-active { color: var(--clr-primary-text); background: var(--clr-primary-100); }
 .nav__cta { display: flex; align-items: center; gap: 1rem; }
 .nav__phone { display: flex; align-items: center; gap: .6rem; font-weight: 700; color: var(--clr-secondary); font-size: var(--fs-sm); }
 .nav__phone-icon {

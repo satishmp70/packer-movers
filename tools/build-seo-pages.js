@@ -75,6 +75,31 @@ const SERVICES = [
     ]
   },
   {
+    id: "loading", slug: "loading-and-unloading-mumbai", anchor: "loading", name: "Loading & Unloading",
+    title: "Loading and Unloading Services in Mumbai | Konnect Packers",
+    desc: "Loading and unloading in Mumbai by trained staff: careful lifting, stair and lift handling, ordered loading and safe unloading. Local and cross-city.",
+    h1: ["Loading & Unloading Services", "in Mumbai"],
+    lead: "Loading and unloading is where most damage happens, so we leave it to trained hands who lift, carry and stack your goods the right way.",
+    img: ["loading.svg", "Movers loading packed boxes into a truck"],
+    intro: [
+      "Heavy furniture, appliances and cartons have to come down stairs or service lifts, through narrow society gates and into the truck without a scratch. Our trained loaders do this every day across Mumbai, Thane and Navi Mumbai.",
+      "You can book loading and unloading as part of a complete move, or on its own if you have arranged your own vehicle. The price depends on the quantity of goods, the floor and lift access at both ends, and the distance. The final price is confirmed after a free site visit."
+    ],
+    includes: ["Trained loading staff with lifting equipment", "Stair and service-lift handling", "Furniture dismantling where needed to fit doors and lifts", "Ordered loading so goods unload room by room", "Securing goods inside the vehicle against movement", "Careful unloading and placement at the destination"],
+    steps: [
+      ["Plan the slot", "Tell us the floors, lift access and society shifting hours at both ends. We plan the loading slot around them."],
+      ["Protect & lift", "Furniture and appliances are wrapped, then carried with the right grip and equipment. Heavy items are never dragged."],
+      ["Load in order", "Cartons and furniture are loaded in a planned order and tied down so nothing shifts on the road."],
+      ["Unload & place", "At the new place we unload in reverse order and put every item in the room you choose."]
+    ],
+    faq: [
+      ["How much do loading and unloading cost in Mumbai?", "It depends on the quantity of goods, floors, lift access and distance. See indicative charges on our pricing page; the final price is confirmed after a free site visit."],
+      ["Can I book only loading and unloading?", "Yes. If you have your own vehicle or only need help at one end, you can book loading and unloading on its own."],
+      ["What if my building has no lift?", "Our team carries goods by stairs. Tell us the floor in advance so we send enough people and plan the time."],
+      ["Do you handle cross-city moves?", "Yes. We load at your current home and unload at your new home in another city, with door-to-door delivery across India."]
+    ]
+  },
+  {
     id: "office", slug: "office-shifting-mumbai", anchor: "office", name: "Office Shifting",
     title: "Office Shifting in Mumbai – Office Relocation | Konnect",
     desc: "Office shifting in Mumbai with minimum downtime: IT equipment, files and furniture packed and moved safely, including interstate office moves.",
@@ -348,10 +373,10 @@ const hero = (eyebrowIcon, eyebrow, h1, lead, crumbs) => `
     <section class="page-hero">
       <div class="hero__grid-bg"></div>
       <div class="container">
-        <span class="eyebrow" data-reveal="up"><i class="fa-solid ${eyebrowIcon}"></i> ${esc(eyebrow)}</span>
-        <h1 data-reveal="up" style="--delay:.1s">${esc(h1[0])} <span class="text-gradient">${esc(h1[1])}</span></h1>
-        <p data-reveal="up" style="--delay:.2s">${esc(lead)}</p>
-        <nav class="breadcrumb" aria-label="Breadcrumb" data-reveal="up" style="--delay:.3s">${crumbs.map(([n, u], i) => i === crumbs.length - 1 ? `<span>${esc(n)}</span>` : `<a href="${u}">${esc(n)}</a>${chev}`).join("")}</nav>
+        <span class="eyebrow"><i class="fa-solid ${eyebrowIcon}"></i> ${esc(eyebrow)}</span>
+        <h1>${esc(h1[0])} <span class="text-gradient">${esc(h1[1])}</span></h1>
+        <p>${esc(lead)}</p>
+        <nav class="breadcrumb" aria-label="Breadcrumb">${crumbs.map(([n, u], i) => i === crumbs.length - 1 ? `<span>${esc(n)}</span>` : `<a href="${u}">${esc(n)}</a>${chev}`).join("")}</nav>
       </div>
     </section>`;
 
@@ -386,7 +411,7 @@ for (const s of SERVICES) {
 
     <section class="section">
       <div class="container split" style="align-items:start">
-        <div data-reveal="left">
+        <div>
           <h2>${esc(s.name)} with <span class="text-gradient">Konnect</span></h2>
           ${s.intro.map(p => `<p>${esc(p)}</p>`).join("\n          ")}
           <h3>What's included</h3>
@@ -423,7 +448,7 @@ for (const s of SERVICES) {
     <section class="section section--alt" style="padding-top:3rem;padding-bottom:3rem">
       <div class="container">
         <h2 style="font-size:1.3rem">Other services</h2>
-        <p>${others.map(o => `<a href="${svcLink(o)}">${esc(o.name)} in Mumbai</a>`).join(" · ")} · <a href="/services#loading">Loading &amp; Unloading</a> · <a href="/services">All services</a></p>
+        <p>${others.map(o => `<a href="${svcLink(o)}">${esc(o.name)} in Mumbai</a>`).join(" · ")} · <a href="/services">All services</a></p>
       </div>
     </section>`;
   fs.writeFileSync(`${s.slug}.html`, page("services", head({ title: s.title, desc: s.desc, url, ogAlt: `Konnect Packers And Movers – ${s.name.toLowerCase()} in Mumbai`, ld, geo: { name: "Mumbai", lat: 19.4508057, lng: 72.8069571 } }), main));
@@ -464,7 +489,7 @@ for (const a of AREAS) {
 
     <section class="section">
       <div class="container split" style="align-items:start">
-        <div data-reveal="left">
+        <div>
           <span class="eyebrow"><i class="fa-solid fa-truck-fast"></i> Local Movers</span>
           <h2>Movers and Packers <span class="text-gradient">Near You in ${esc(N)}</span></h2>
           ${a.intro.map(p => `<p>${esc(p)}</p>`).join("\n          ")}
@@ -479,7 +504,7 @@ for (const a of AREAS) {
           <p><i class="fa-solid fa-clock"></i> Open 24 hours, 7 days</p>
           <p><a class="btn btn--primary btn--sm" href="https://maps.google.com/?cid=${b.cid}" target="_blank" rel="noopener">Get directions <i class="fa-solid fa-diamond-turn-right"></i></a>
              <a class="btn btn--dark btn--sm" href="/contact?branch=${a.id}#quote">Free quote</a></p>
-          <iframe title="Map of Konnect Packers And Movers ${esc(N)}" src="https://maps.google.com/maps?q=${b.lat},${b.lng}&z=15&output=embed" width="100%" height="240" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <button type="button" class="map-facade" data-map-src="https://maps.google.com/maps?q=${b.lat},${b.lng}&z=15&output=embed" data-map-title="Map of Konnect Packers And Movers ${esc(N)}" style="width:100%;height:240px;border:0;border-radius:12px;background:var(--clr-primary-100);color:var(--clr-secondary);font:600 1rem var(--ff-heading);cursor:pointer"><i class="fa-solid fa-map-location-dot"></i> Show map</button>
         </address>
       </div>
     </section>
@@ -501,8 +526,8 @@ for (const a of AREAS) {
           <h2>Our Shifting Services <span class="text-gradient">in ${esc(N)}</span></h2>
           <p>Every service is available from our ${esc(N)} ${isHead ? "head office" : "branch"}. See indicative charges on our <a href="/pricing">pricing page</a>.</p>
         </div>
-        <div class="grid grid--3">${[...SERVICES.map(s => [s.id, s.name, svcLink(s)]), ["loading", "Loading & Unloading", "/services#loading"]].map(([id, n, href]) =>
-          `<article class="service-card" data-reveal="up"><div class="service-card__icon"><i class="fa-solid ${ICON[id]}"></i></div><h3>${esc(n)} in ${esc(N)}</h3><a class="service-card__link" href="${href}">Learn more <i class="fa-solid fa-arrow-right"></i></a></article>`).join("")}</div>
+        <div class="grid grid--3">${SERVICES.map(s => [s.id, s.name, svcLink(s)]).map(([id, n, href]) =>
+          `<article class="service-card" data-reveal="up"><div class="service-card__icon"><i class="fa-solid ${ICON[id]}"></i></div><h3>${esc(n)} in ${esc(N)}</h3><a class="service-card__link" href="${href}">${esc(n)} details <i class="fa-solid fa-arrow-right"></i></a></article>`).join("")}</div>
       </div>
     </section>
 ` + faqSection(`Shifting in ${esc(N)}: <span class="text-gradient">Common Questions</span>`, faq, tel, `Call ${N} ${isHead ? "head office" : "branch"}`) + `

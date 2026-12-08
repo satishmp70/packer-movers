@@ -20,7 +20,7 @@
   KM.SERVICES = [
     ["Home Shifting", "/home-shifting-mumbai"],
     ["Packing & Unpacking", "/packing-and-unpacking-mumbai"],
-    ["Loading & Unloading", "/services#loading"],
+    ["Loading & Unloading", "/loading-and-unloading-mumbai"],
     ["Office Shifting", "/office-shifting-mumbai"],
     ["Bike Transportation", "/bike-transportation-mumbai"],
     ["Car Transportation", "/car-transportation-mumbai"]

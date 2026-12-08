@@ -1,3 +1,25 @@
 # Netlify / Cloudflare Pages: clean URLs (these hosts also strip .html automatically)
 /index.html  /  301
 /*.html      /:splat  301
+# Old WordPress URLs → new pages (keep in sync with vercel.json)
+/about-us/*                         /about                          301
+/about-us                           /about                          301
+/contact-us/*                       /contact                        301
+/contact-us                         /contact                        301
+/our-services/*                     /services                       301
+/our-services                       /services                       301
+/home-shifting-services/*           /home-shifting-mumbai           301
+/home-shifting-services             /home-shifting-mumbai           301
+/office-shifting-services/*         /office-shifting-mumbai         301
+/office-shifting-services           /office-shifting-mumbai         301
+/packing-and-unpacking-services/*   /packing-and-unpacking-mumbai   301
+/packing-and-unpacking-services     /packing-and-unpacking-mumbai   301
+/loading-and-unloading-services/*   /loading-and-unloading-mumbai   301
+/loading-and-unloading-services     /loading-and-unloading-mumbai   301
+/bike-transportation-services/*     /bike-transportation-mumbai     301
+/bike-transportation-services       /bike-transportation-mumbai     301
+/car-transportation-services/*      /car-transportation-mumbai      301
+/car-transportation-services        /car-transportation-mumbai      301
+/author/*                           /                               301
+/category/*                         /                               301
+/wp-sitemap*                        /sitemap.xml                    301

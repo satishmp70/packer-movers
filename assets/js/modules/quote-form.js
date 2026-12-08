@@ -158,6 +158,8 @@
       data.estimate = estimateFor(form)?.text || "";
       const link = waLink(data);
       window.open(link, "_blank", "noopener");
+      KM.track?.("quote_submit", { branch: data.branch || "", size: data.size || "" });
+      KM.track?.("whatsapp_open", { number: link.split("wa.me/")[1].split("?")[0], page: location.pathname, source: "quote_form" });
       // Email in the background; keepalive lets it finish even if the page is left
       if (KM.config.formEndpoint) fetch(KM.config.formEndpoint, {
         method: "POST", keepalive: true,

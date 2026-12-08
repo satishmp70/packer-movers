@@ -1,3 +1,7 @@
 node_modules/
 .env*
 .vercel/
+
+# Markdown docs and audit reports (not part of the website)
+*.md
+SEO_AUDIT/
