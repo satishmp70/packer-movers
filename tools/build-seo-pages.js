@@ -52,7 +52,7 @@ const SERVICES = [
   {
     id: "packing", slug: "packing-and-unpacking-mumbai", anchor: "packing", name: "Packing & Unpacking",
     title: "Packing and Unpacking Services in Mumbai | Konnect Packers",
-    desc: "Professional packing and unpacking in Mumbai: bubble wrap, cartons, crates for fragile items, furniture wrapping. Team brings all material. Usually done in a day.",
+    desc: "Packing and unpacking in Mumbai: bubble wrap, cartons, crates for fragile items and furniture wrapping. We bring all material. Usually done in a day.",
     h1: ["Packing & Unpacking Services", "in Mumbai"],
     lead: "Our packers arrive with all the equipment and packing material, pack every item for the journey, and unpack it at your new place.",
     img: ["packing.svg", "Open box with items, bubble wrap and packing tape"],
@@ -77,7 +77,7 @@ const SERVICES = [
   {
     id: "office", slug: "office-shifting-mumbai", anchor: "office", name: "Office Shifting",
     title: "Office Shifting in Mumbai – Office Relocation | Konnect",
-    desc: "Office shifting and commercial relocation in Mumbai with minimum downtime: IT equipment, files and furniture packed and moved, including interstate office moves.",
+    desc: "Office shifting in Mumbai with minimum downtime: IT equipment, files and furniture packed and moved safely, including interstate office moves.",
     h1: ["Office Shifting Services", "in Mumbai"],
     lead: "We pack and move your office supplies, equipment and furniture with minimum downtime, within Mumbai or across states.",
     img: ["office.svg", "Office shifting in Mumbai – office with moving boxes"],
@@ -102,7 +102,7 @@ const SERVICES = [
   {
     id: "bike", slug: "bike-transportation-mumbai", anchor: "bike", name: "Bike Transportation",
     title: "Bike Transportation in Mumbai – Bike Shifting | Konnect",
-    desc: "Bike transportation from Mumbai to anywhere in India: bike packed and moved safely, no long tiring rides, protected from road and weather damage. Free quote.",
+    desc: "Bike transportation from Mumbai to anywhere in India: your bike packed and moved safely, protected from road and weather damage. Free quote.",
     h1: ["Bike Transportation", "in Mumbai"],
     lead: "Send your bike to your new city without riding it there. We pack it, move it and deliver it to your door.",
     img: ["vehicle.svg", "Bike transportation in Mumbai – carrier truck with car and bike"],
@@ -127,7 +127,7 @@ const SERVICES = [
   {
     id: "car", slug: "car-transportation-mumbai", anchor: "car", name: "Car Transportation",
     title: "Car Transportation in Mumbai – Car Shifting | Konnect",
-    desc: "Car transportation from Mumbai to anywhere in India with 20+ dedicated vehicle carriers. Door-to-door car shifting, delivered without a scratch. Free quote.",
+    desc: "Car transportation from Mumbai to anywhere in India with 20+ vehicle carriers. Door-to-door car shifting, delivered without a scratch. Free quote.",
     h1: ["Car Transportation", "in Mumbai"],
     lead: "With more than 20 vehicle carriers, we move your car safely and deliver it door to door, anywhere in India.",
     img: ["vehicle.svg", "Car transportation in Mumbai – car carrier truck"],
