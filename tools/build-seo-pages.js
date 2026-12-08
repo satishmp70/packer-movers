@@ -475,10 +475,10 @@ for (const a of AREAS) {
           <h2 style="font-size:1.4rem">Konnect Packers And Movers – ${esc(N)}</h2>
           <p><i class="fa-solid fa-location-dot"></i> ${esc(b.address)}</p>
           <p><i class="fa-solid fa-phone"></i> <a href="tel:+91${tel}">${fmtTel(tel)}</a></p>
-          <p><i class="fa-solid fa-envelope"></i> <a href="mailto:info@konnectpackers.com">info@konnectpackers.com</a></p>
+          <p><i class="fa-solid fa-envelope"></i> <a href="mailto:${"info@konnectpackers.com"}">${"info@konnectpackers.com"}</a></p>
           <p><i class="fa-solid fa-clock"></i> Open 24 hours, 7 days</p>
           <p><a class="btn btn--primary btn--sm" href="https://maps.google.com/?cid=${b.cid}" target="_blank" rel="noopener">Get directions <i class="fa-solid fa-diamond-turn-right"></i></a>
-             <a class="btn btn--dark btn--sm" href="/contact#quote">Free quote</a></p>
+             <a class="btn btn--dark btn--sm" href="/contact?branch=${a.id}#quote">Free quote</a></p>
           <iframe title="Map of Konnect Packers And Movers ${esc(N)}" src="https://maps.google.com/maps?q=${b.lat},${b.lng}&z=15&output=embed" width="100%" height="240" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </address>
       </div>

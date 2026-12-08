@@ -8,7 +8,7 @@ Double-click `index.html`, or for the best experience serve the folder:
 - VS Code → "Live Server" extension → *Open with Live Server*
 - or `npx serve .`
 
-An internet connection is needed for Google Fonts, Font Awesome, Three.js (home hero) and MapLibre + OpenFreeMap tiles (3D branch map).
+An internet connection is needed for Google Fonts, Three.js (home hero) and MapLibre + OpenFreeMap tiles (3D branch map).
 
 ## Pages
 | Page | What's on it |

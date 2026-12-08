@@ -38,10 +38,7 @@
   <link rel="apple-touch-icon" href="assets/images/favicon/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous"></noscript>
   <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body data-page="contact">
@@ -121,6 +118,7 @@
           <p>Three quick steps. No spam, no obligation.</p>
 
           <form data-quote-form novalidate>
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
             <div class="steps-bar" aria-hidden="true">
               <div class="steps-bar__fill"></div>
               <div class="steps-bar__item"><span class="steps-bar__dot">1</span><small>Move</small></div>
@@ -180,8 +178,8 @@
                 <div class="form-group">
                   <label class="form-label" for="f-branch">Nearest branch</label>
                   <select id="f-branch" name="branch" class="form-control">
-                    <option>Virar (Head Office)</option><option>Nalasopara</option><option>Dahisar</option><option>Malad</option>
-                    <option>Goregaon</option><option>Andheri</option><option>Santacruz</option><option>Dadar</option>
+                    <option value="virar">Virar (Head Office)</option><option value="nalasopara">Nalasopara</option><option value="dahisar">Dahisar</option><option value="malad">Malad</option>
+                    <option value="goregaon">Goregaon</option><option value="andheri">Andheri</option><option value="santacruz">Santacruz</option><option value="dadar">Dadar</option>
                   </select>
                 </div>
                 <div class="form-group form-group--full">

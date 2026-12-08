@@ -51,12 +51,14 @@
       console.info("[Konnect] Quote request (demo mode):", data);
       return new Promise(r => setTimeout(r, 900));
     }
+    data.page = location.href;                      // branch id is sent as-is; the server maps it to an inbox
     const res = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(data)
     });
-    if (!res.ok) throw new Error("Submission failed");
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || !out.ok) throw new Error(out.error || "Submission failed");
   }
 
   function multiStep(form) {
@@ -112,7 +114,7 @@
 
     // Prefill from quick-quote params
     const params = new URLSearchParams(location.search);
-    ["from", "to", "date", "size"].forEach(k => {
+    ["from", "to", "date", "size", "branch"].forEach(k => {
       const el = form.querySelector(`[name="${k}"]`);
       if (el && params.get(k)) el.value = params.get(k);
     });

@@ -1,0 +1,7 @@
+{
+  "name": "konnect-packers-site",
+  "private": true,
+  "description": "Static site + one Vercel function (api/quote.js) that emails quote-form leads.",
+  "engines": { "node": ">=18" },
+  "dependencies": { "nodemailer": "^7.0.0" }
+}

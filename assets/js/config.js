@@ -61,8 +61,8 @@ KM.config = {
   ],
 
   /**
-   * Form endpoint. Leave empty to run in demo mode (submissions are simulated).
-   * Paste a Formspree / Getform / your own API URL to receive real leads.
+   * Quote form: posted to our own server function (api/quote.js), which picks
+   * the branch inbox. Branch emails live server-side only, never in this file.
    */
-  formEndpoint: ""
+  formEndpoint: "/api/quote"
 };
