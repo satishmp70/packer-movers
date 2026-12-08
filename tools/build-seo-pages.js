@@ -448,7 +448,7 @@ for (const a of AREAS) {
   const pin = (b.address.match(/\b(\d{6})\b/) || [])[1];
   const ld = [
     { "@type": "MovingCompany", "@id": `${SITE}${url}#business`, name: `Konnect Packers And Movers – ${N}`, url: SITE + url, image: SITE + "/og-image.png", logo: SITE + "/assets/images/logo.png",
-      telephone: "+91-" + tel, email: "info@konnectpackers.com", priceRange: "₹₹",
+      telephone: "+91-" + tel, email: b.email || "info@konnectpackers.com", priceRange: "₹₹",
       address: { "@type": "PostalAddress", streetAddress: street, addressLocality: a.locality, addressRegion: "Maharashtra", postalCode: pin, addressCountry: "IN" },
       geo: { "@type": "GeoCoordinates", latitude: b.lat, longitude: b.lng }, hasMap: `https://maps.google.com/?cid=${b.cid}`,
       openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "00:00", closes: "23:59" },
@@ -475,7 +475,7 @@ for (const a of AREAS) {
           <h2 style="font-size:1.4rem">Konnect Packers And Movers – ${esc(N)}</h2>
           <p><i class="fa-solid fa-location-dot"></i> ${esc(b.address)}</p>
           <p><i class="fa-solid fa-phone"></i> <a href="tel:+91${tel}">${fmtTel(tel)}</a></p>
-          <p><i class="fa-solid fa-envelope"></i> <a href="mailto:${"info@konnectpackers.com"}">${"info@konnectpackers.com"}</a></p>
+          <p><i class="fa-solid fa-envelope"></i> <a href="mailto:${b.email || "info@konnectpackers.com"}">${b.email || "info@konnectpackers.com"}</a></p>
           <p><i class="fa-solid fa-clock"></i> Open 24 hours, 7 days</p>
           <p><a class="btn btn--primary btn--sm" href="https://maps.google.com/?cid=${b.cid}" target="_blank" rel="noopener">Get directions <i class="fa-solid fa-diamond-turn-right"></i></a>
              <a class="btn btn--dark btn--sm" href="/contact?branch=${a.id}#quote">Free quote</a></p>

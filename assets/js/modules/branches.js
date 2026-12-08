@@ -32,7 +32,7 @@
           <p>${b.address}</p>
           <ul class="branch-card__meta">
             <li><i class="fa-solid fa-phone"></i><a href="${tel(b.phone)}">${fmtPhone(b.phone)}</a></li>
-            <li><i class="fa-solid fa-envelope"></i><a href="mailto:${c().email}">${c().email}</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="mailto:${b.email || c().email}">${b.email || c().email}</a></li>
           </ul>
           <div class="branch-card__actions">
             ${withMap ? `<button type="button" class="btn btn--dark btn--sm" data-fly="${b.id}"><i class="fa-solid fa-cube"></i> View in 3D</button>` : ""}

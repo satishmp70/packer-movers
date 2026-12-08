@@ -119,3 +119,16 @@
   .hero__actions .btn { width: 100%; }
   .stat__num { font-size: 2rem; }
 }
+
+/* ---------- Touch: comfortable tap targets and readable text on phones ---------- */
+@media (max-width: 900px), (pointer: coarse) {
+  :root { --fs-xs: .82rem; }   /* keep the smallest text at 12px+ on phones */
+  .footer__links a, .footer__branches a, .breadcrumb a,
+  .branch-card__meta a, .branch-card h3 a, .contact-info__item a, .footer__contact a,
+  .service-card__link { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer__links li + li { margin-top: 0; }
+  .footer__branches { gap: .25rem .9rem; }
+  .branch-card__meta { gap: 0; }
+  .map-teaser__pin b, .branch-chip small, .nav__phone small, .hero__badge span { font-size: .8rem; }
+  .range { height: 24px; }
+}
