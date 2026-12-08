@@ -426,7 +426,7 @@ for (const s of SERVICES) {
         <p>${others.map(o => `<a href="${svcLink(o)}">${esc(o.name)} in Mumbai</a>`).join(" · ")} · <a href="/services#loading">Loading &amp; Unloading</a> · <a href="/services">All services</a></p>
       </div>
     </section>`;
-  fs.writeFileSync(`${s.slug}.html`, page("services", head({ title: s.title, desc: s.desc, url, ogAlt: `Konnect Packers And Movers – ${s.name.toLowerCase()} in Mumbai`, ld }), main));
+  fs.writeFileSync(`${s.slug}.html`, page("services", head({ title: s.title, desc: s.desc, url, ogAlt: `Konnect Packers And Movers – ${s.name.toLowerCase()} in Mumbai`, ld, geo: { name: "Mumbai", lat: 19.4508057, lng: 72.8069571 } }), main));
   console.log("service", s.slug);
 }
 
