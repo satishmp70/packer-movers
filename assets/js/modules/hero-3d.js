@@ -368,7 +368,12 @@
   function init() {
     const wrap = document.querySelector("[data-hero-3d]");
     if (!wrap) return;
-    if (!hasWebGL()) { wrap.classList.add("no-webgl"); return; }
+    // Phones, data-saver and low-memory devices keep the light SVG illustration:
+    // the 3D scene costs ~600 KB and main-thread time that hurts INP there.
+    const conn = navigator.connection || {};
+    const lowEnd = window.matchMedia("(max-width: 768px)").matches || conn.saveData ||
+      /(^|-)2g$/.test(conn.effectiveType || "") || (navigator.deviceMemory && navigator.deviceMemory < 4);
+    if (lowEnd || !hasWebGL()) { wrap.classList.add("no-webgl"); return; }
     if (window.THREE) { start(wrap); return; }
     wrap.classList.add("is-loading-3d");
     const fail = () => { wrap.classList.remove("is-loading-3d"); wrap.classList.add("no-webgl"); };

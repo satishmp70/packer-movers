@@ -435,8 +435,10 @@ for (const a of AREAS) {
   const b = BRANCH[a.id], url = `/packers-and-movers-${a.id}`, N = b.name, tel = b.phone;
   const isHead = !!b.head;
   const where = a.locality === "Mumbai" ? `${N}, Mumbai` : N;
-  const title = `Packers and Movers in ${N} – Konnect | Call ${fmtTel(tel).slice(4)}`;
-  const desc = `Konnect ${isHead ? "head office" : "branch"} in ${N} ${a.side}: home & office shifting, packing, bike & car transport in ${a.areas.slice(2, 4).join(", ")} & nearby. Open 24x7. Free quote.`;
+  let title = `Packers and Movers in ${N} – Konnect | Call ${fmtTel(tel).slice(4)}`;
+  if (title.length > 60) title = `Packers and Movers in ${N} | Konnect, Call ${fmtTel(tel).slice(4)}`.replace(" | Konnect, Call", " – Call");
+  let desc = `Konnect ${isHead ? "head office" : "branch"} in ${N} ${a.side}: home & office shifting, packing, bike & car transport in ${a.areas.slice(2, 4).join(", ")} & nearby. Open 24x7. Free quote.`;
+  if (desc.length > 155) desc = desc.replace(" Free quote.", "");
   const faq = [
     ...a.faq,
     [`How much do packers and movers charge in ${N}?`, `Charges depend on the volume of goods, distance, floor and lift access. See our price ranges on the pricing page, or call our ${N} branch on ${tel} for a free, exact quote with no hidden charges.`],

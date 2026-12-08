@@ -24,7 +24,7 @@ An internet connection is needed for Google Fonts, Font Awesome, Three.js (home 
 ## Folder structure
 ```
 assets/
-├── css/   main.css (entry) → variables, base, layout, components, sections, animations, responsive
+├── css/   main.css (generated bundle: edit the partials, then `node tools/build-css.js .`) ← variables, base, layout, components, sections, animations, responsive
 ├── js/
 │   ├── config.js               ★ Business details + ALL BRANCHES (single source of truth)
 │   ├── components/layout.js    Shared header + footer

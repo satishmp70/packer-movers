@@ -10,7 +10,7 @@ const pages=fs.readdirSync(".").filter(f=>f.endsWith(".html")&&f!=="404.html");
 for(const p of pages){
   let html=fs.readFileSync(p,"utf8");
   // turn previously rendered regions back into placeholders so this is re-runnable
-  html=html.replace(/<div class="scroll-progress"[\s\S]*?<\/header>/,'<div data-component="header"></div>');
+  html=html.replace(/<div class="scroll-progress"[\s\S]*?<\/header>(\s*<div class="nav-overlay" id="navOverlay"><\/div>)*/,'<div data-component="header"></div>');
   html=html.replace(/<!--pre-->[\s\S]*?<!--\/pre-->/g,"");
   html=html.replace(/<footer class="footer">[\s\S]*?<div class="toast" id="toast"[^>]*>[\s\S]*?<\/div>/,'<div data-component="footer"></div>');
   const page=(html.match(/<body data-page="([^"]*)"/)||[])[1]||"";
