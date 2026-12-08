@@ -360,11 +360,35 @@
   }
 
   /* ---------- Scene ---------- */
+  /* Three.js (~600 KB) is not loaded upfront: the SVG illustration shows first,
+     and the library is fetched once the page has loaded and the browser is idle,
+     so it never delays the first render (LCP) or early interactions (INP). */
+  const THREE_SRC = "https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js";
+
   function init() {
     const wrap = document.querySelector("[data-hero-3d]");
     if (!wrap) return;
+    if (!hasWebGL()) { wrap.classList.add("no-webgl"); return; }
+    if (window.THREE) { start(wrap); return; }
+    wrap.classList.add("is-loading-3d");
+    const fail = () => { wrap.classList.remove("is-loading-3d"); wrap.classList.add("no-webgl"); };
+    const load = () => {
+      const s = document.createElement("script");
+      s.src = THREE_SRC;
+      s.async = true;
+      s.onload = () => { try { start(wrap); } catch (e) { fail(); } };
+      s.onerror = fail;
+      document.head.appendChild(s);
+    };
+    const whenIdle = () => (window.requestIdleCallback ? requestIdleCallback(load, { timeout: 2500 }) : setTimeout(load, 300));
+    if (document.readyState === "complete") whenIdle();
+    else window.addEventListener("load", whenIdle, { once: true });
+  }
+
+  function start(wrap) {
     const canvas = wrap.querySelector("canvas");
-    if (!window.THREE || !hasWebGL()) { wrap.classList.add("no-webgl"); return; }
+    if (!window.THREE) { wrap.classList.add("no-webgl"); return; }
+    requestAnimationFrame(() => wrap.classList.remove("is-loading-3d"));
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isSmall = window.innerWidth < 640;

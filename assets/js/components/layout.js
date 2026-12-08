@@ -9,21 +9,21 @@
   const c = KM.config;
 
   const NAV = [
-    { id: "home", label: "Home", href: "index.html" },
-    { id: "about", label: "About Us", href: "about.html" },
-    { id: "services", label: "Services", href: "services.html" },
-    { id: "pricing", label: "Pricing", href: "pricing.html" },
-    { id: "branches", label: "Branches", href: "branches.html" },
-    { id: "contact", label: "Contact", href: "contact.html" }
+    { id: "home", label: "Home", href: "/" },
+    { id: "about", label: "About Us", href: "/about" },
+    { id: "services", label: "Services", href: "/services" },
+    { id: "pricing", label: "Pricing", href: "/pricing" },
+    { id: "branches", label: "Branches", href: "/branches" },
+    { id: "contact", label: "Contact", href: "/contact" }
   ];
 
   KM.SERVICES = [
-    ["Home Shifting", "services.html#home-shifting"],
-    ["Packing & Unpacking", "services.html#packing"],
-    ["Loading & Unloading", "services.html#loading"],
-    ["Office Shifting", "services.html#office"],
-    ["Bike Transportation", "services.html#bike"],
-    ["Car Transportation", "services.html#car"]
+    ["Home Shifting", "/home-shifting-mumbai"],
+    ["Packing & Unpacking", "/packing-and-unpacking-mumbai"],
+    ["Loading & Unloading", "/services#loading"],
+    ["Office Shifting", "/office-shifting-mumbai"],
+    ["Bike Transportation", "/bike-transportation-mumbai"],
+    ["Car Transportation", "/car-transportation-mumbai"]
   ];
 
   const SOCIAL_ICONS = {
@@ -35,7 +35,7 @@
   };
 
   const logo = `
-    <a href="index.html" class="logo" aria-label="${c.brand} — home">
+    <a href="/" class="logo" aria-label="${c.brand} — home">
       <img src="${c.logo}" alt="${c.brand}" width="142" height="50">
     </a>`;
 
@@ -72,7 +72,7 @@
               <span class="nav__phone-icon"><i class="fa-solid fa-phone"></i></span>
               <span><small>Call us 24 hours</small>${c.phone}</span>
             </a>
-            <a href="contact.html#quote" class="btn btn--primary btn--sm">Free Quote <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="/contact#quote" class="btn btn--primary btn--sm">Free Quote <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         </nav>
         <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
@@ -118,7 +118,7 @@
       </div>
       <div class="footer__branches container">
         <span><i class="fa-solid fa-map-location-dot"></i> Our branches:</span>
-        ${c.branches.map(b => `<a href="branches.html#${b.id}">${b.name}</a>`).join("")}
+        ${c.branches.map(b => `<a href="/packers-and-movers-${b.id}" title="Packers and movers in ${b.name}">${b.name}</a>`).join("")}
       </div>
       <div class="footer__bottom">
         <div class="container">

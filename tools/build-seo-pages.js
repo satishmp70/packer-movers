@@ -1,0 +1,516 @@
+/**
+ * Builds the 8 area landing pages (packers-and-movers-<area>.html) and the
+ * 5 dedicated service pages from the data below, reusing the site's shared
+ * shell (head assets, header, footer, scripts) from an existing page.
+ *
+ *   node tools/build-seo-pages.js .   then   node tools/prerender.js .
+ *
+ * Edit the AREAS / SERVICES data here, not the generated HTML.
+ * Only state facts the business has confirmed: no invented reviews, counts or prices.
+ */
+const fs = require("fs"), path = require("path"), vm = require("vm");
+process.chdir(process.argv[2] || ".");
+const SITE = "https://konnectpackers.com";
+const MAIN_TEL = "8779671701";
+
+// Branch details come from config.js so there is one source of truth.
+const ctx = { window: {} }; ctx.window = ctx; vm.createContext(ctx);
+vm.runInContext(fs.readFileSync("assets/js/config.js", "utf8"), ctx);
+const BRANCH = Object.fromEntries(ctx.KM.config.branches.map(b => [b.id, b]));
+
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const fmtTel = t => `+91 ${t.slice(0, 5)} ${t.slice(5)}`;
+const ICON = { home: "fa-house-chimney", packing: "fa-box-open", office: "fa-building", bike: "fa-motorcycle", car: "fa-car-side", loading: "fa-dolly" };
+
+/* ------------------------------------------------------------------ SERVICES */
+const SERVICES = [
+  {
+    id: "home", slug: "home-shifting-mumbai", anchor: "home-shifting", name: "Home Shifting",
+    title: "Home Shifting Services in Mumbai – House Shifting | Konnect",
+    desc: "Home and house shifting in Mumbai, Thane & Navi Mumbai: packing, loading, transport and unpacking by one team. Local & all-India moves.",
+    h1: ["Home Shifting Services", "in Mumbai"],
+    lead: "Complete house shifting by one accountable team: we pack, load, move, unload and unpack, within Mumbai or to any city in India.",
+    img: ["home-shifting.svg", "Home shifting in Mumbai – house with packed boxes"],
+    intro: [
+      "Moving house is a big event, so it pays to use a mover with an established record. Konnect Packers And Movers has handled household shifting for more than 20 years, from single-room moves to large family homes.",
+      "Local household shifting within Mumbai is the most common and least expensive kind of move, and most local moves are finished in a day. For moves to another city we provide door-to-door delivery anywhere in India through our transport network."
+    ],
+    includes: ["Pre-move survey and a written quote", "Packing with bubble wrap, cartons and stretch film", "Furniture dismantling and reassembly", "Loading, transport and unloading by trained staff", "Unpacking and placement at your new home", "Bike and car transport on the same move, if needed"],
+    steps: [
+      ["Survey & quote", "Tell us what you are moving, the floors and lift access at both ends, and the date. We give a clear quote with no hidden charges."],
+      ["Packing day", "Our team brings all packing material. Fragile items, electronics and furniture are packed separately and labelled by room."],
+      ["Loading & transport", "Goods are loaded in order so they can be unloaded room by room, and moved in a closed vehicle."],
+      ["Unload & unpack", "We unload, reassemble furniture and unpack, so you can settle in on the same day for local moves."]
+    ],
+    faq: [
+      ["How much does home shifting cost in Mumbai?", "Total household relocation typically costs Rs. 10,000 – Rs. 44,000, depending on the volume of goods, distance, floor and lift access. Use our cost calculator on the pricing page, or call 87796 71701 for an exact quote."],
+      ["How long does a local house shift take?", "Most local moves within Mumbai are packed, moved and unloaded in a single day. Larger homes may need a separate packing day."],
+      ["Do you shift households to other cities?", "Yes. We provide domestic household shifting across India with door-to-door delivery, and can move your bike or car along with your goods."],
+      ["How should I prepare before the movers arrive?", "Book your society's lift and loading time if needed, keep jewellery, cash and documents with you, empty and defrost the fridge a day before, and set aside anything you do not want packed."]
+    ]
+  },
+  {
+    id: "packing", slug: "packing-and-unpacking-mumbai", anchor: "packing", name: "Packing & Unpacking",
+    title: "Packing and Unpacking Services in Mumbai | Konnect Packers",
+    desc: "Professional packing and unpacking in Mumbai: bubble wrap, cartons, crates for fragile items, furniture wrapping. Team brings all material. Usually done in a day.",
+    h1: ["Packing & Unpacking Services", "in Mumbai"],
+    lead: "Our packers arrive with all the equipment and packing material, pack every item for the journey, and unpack it at your new place.",
+    img: ["packing.svg", "Open box with items, bubble wrap and packing tape"],
+    intro: [
+      "Good packing decides whether your things arrive intact. Our experts bring every material needed, go through your items and their quantity with you, and agree a convenient date.",
+      "Packing and unpacking is usually completed in a single day. You can book it as part of a full move, or on its own if you are arranging transport separately."
+    ],
+    includes: ["Bubble wrap, corrugated sheets and cartons", "Separate packing for glassware, crockery and electronics", "Furniture wrapping and dismantling", "Wardrobe and clothes packing", "Clear labelling by room and contents", "Unpacking and removal of packing waste"],
+    steps: [
+      ["Inventory", "We go through your items and their quantity with you so the right amount of material is brought."],
+      ["Fragile first", "Glassware, crockery, mirrors, TVs and appliances are packed individually with extra cushioning."],
+      ["Furniture & bulky items", "Beds and wardrobes are dismantled where needed and wrapped to protect against scratches."],
+      ["Label & unpack", "Every carton is labelled by room, so unpacking at the new place is quick and organised."]
+    ],
+    faq: [
+      ["Do I need to provide packing material?", "No. Our team brings all the equipment and packing material needed."],
+      ["Can I book only packing, without transport?", "Yes. Packing and unpacking can be booked on its own or as part of a complete shifting service."],
+      ["How do you pack fragile items?", "Fragile items are wrapped individually in bubble wrap, cushioned inside sturdy cartons and marked fragile so they are handled with care during loading."],
+      ["How long does packing take?", "Packing for most homes is completed in a single day. We agree the date and timing with you in advance."]
+    ]
+  },
+  {
+    id: "office", slug: "office-shifting-mumbai", anchor: "office", name: "Office Shifting",
+    title: "Office Shifting in Mumbai – Office Relocation | Konnect",
+    desc: "Office shifting and commercial relocation in Mumbai with minimum downtime: IT equipment, files and furniture packed and moved, including interstate office moves.",
+    h1: ["Office Shifting Services", "in Mumbai"],
+    lead: "We pack and move your office supplies, equipment and furniture with minimum downtime, within Mumbai or across states.",
+    img: ["office.svg", "Office shifting in Mumbai – office with moving boxes"],
+    intro: [
+      "Every hour an office is closed costs money. We plan office relocation around your working hours so that productivity loss is kept to a minimum, with a dedicated shifting consultant as your single point of contact.",
+      "Our transport network supports commercial moves across states and over long distances, as well as local office moves between Mumbai's business districts."
+    ],
+    includes: ["Dedicated shifting consultant", "Packing of computers, servers and IT equipment", "Files and records packed and labelled by department", "Workstation and furniture dismantling and setup", "Moves scheduled for nights or weekends on request", "Interstate and long-distance office moves"],
+    steps: [
+      ["Site visit & plan", "Your consultant surveys the office and agrees a schedule that keeps downtime to a minimum."],
+      ["Department-wise packing", "Equipment, files and furniture are packed and labelled by department and desk."],
+      ["Move", "Everything is moved in planned batches, outside working hours where required."],
+      ["Setup", "Furniture is reassembled and items are placed by the labelled layout so teams can start work quickly."]
+    ],
+    faq: [
+      ["Can you shift our office over a weekend or at night?", "Yes. We can schedule the move outside your working hours to reduce downtime. Discuss timing with your shifting consultant."],
+      ["Do you move offices to other states?", "Yes. Our network supports interstate and long-distance office relocation."],
+      ["How is IT equipment protected?", "Computers and electronics are packed individually with cushioning and kept upright in the vehicle. We recommend you back up your data before the move."],
+      ["How do I get an office shifting quote?", "Call 87796 71701 or use the quote form. A consultant will arrange a survey and give you a clear quote."]
+    ]
+  },
+  {
+    id: "bike", slug: "bike-transportation-mumbai", anchor: "bike", name: "Bike Transportation",
+    title: "Bike Transportation in Mumbai – Bike Shifting | Konnect",
+    desc: "Bike transportation from Mumbai to anywhere in India: bike packed and moved safely, no long tiring rides, protected from road and weather damage. Free quote.",
+    h1: ["Bike Transportation", "in Mumbai"],
+    lead: "Send your bike to your new city without riding it there. We pack it, move it and deliver it to your door.",
+    img: ["vehicle.svg", "Bike transportation in Mumbai – carrier truck with car and bike"],
+    intro: [
+      "Riding a bike over a long distance is tiring, and the bike itself can be damaged by road conditions or weather. Moving a costly vehicle along with your other goods is also difficult to arrange on your own.",
+      "Konnect makes bike transportation simple: we pack your bike and move it safely, on its own or together with your household goods, to anywhere in India."
+    ],
+    includes: ["Bike wrapped to protect paint, tank and mirrors", "Secured in the vehicle so it does not shift in transit", "Moved alone or with your household goods", "Door-to-door delivery anywhere in India"],
+    steps: [
+      ["Book", "Share pickup and delivery locations and your bike model to get a quote."],
+      ["Pack", "The bike is wrapped and protected; we advise you on fuel level and removing loose accessories."],
+      ["Transport", "The bike is loaded and secured for the journey."],
+      ["Deliver", "Your bike is delivered to your door and checked with you on handover."]
+    ],
+    faq: [
+      ["What documents do I need for bike transportation?", "Keep a copy of the RC and insurance with the bike, and carry the originals yourself. Our team will tell you if anything else is needed for your route."],
+      ["Should I empty the fuel tank?", "Keep only a small amount of fuel in the tank. Our team will advise you at pickup."],
+      ["Can you move my bike with my household goods?", "Yes. Your bike can travel with your household goods on the same move."],
+      ["Do you transport bikes to other cities?", "Yes, we deliver bikes door to door anywhere in India."]
+    ]
+  },
+  {
+    id: "car", slug: "car-transportation-mumbai", anchor: "car", name: "Car Transportation",
+    title: "Car Transportation in Mumbai – Car Shifting | Konnect",
+    desc: "Car transportation from Mumbai to anywhere in India with 20+ dedicated vehicle carriers. Door-to-door car shifting, delivered without a scratch. Free quote.",
+    h1: ["Car Transportation", "in Mumbai"],
+    lead: "With more than 20 vehicle carriers, we move your car safely and deliver it door to door, anywhere in India.",
+    img: ["vehicle.svg", "Car transportation in Mumbai – car carrier truck"],
+    intro: [
+      "Driving your car across the country means days on the road, fuel, tolls and wear on the vehicle. Car transportation lets you fly or travel by train while your car is moved for you.",
+      "Konnect operates more than 20 dedicated vehicle carriers and delivers cars door to door all over India, on their own or as part of a complete household move."
+    ],
+    includes: ["20+ dedicated vehicle carriers", "Car condition checked and noted at pickup", "Secured on the carrier for the whole journey", "Door-to-door delivery all over India", "Can be combined with home shifting"],
+    steps: [
+      ["Book", "Share your car model, pickup and delivery cities and preferred date."],
+      ["Inspection", "The car's condition is checked and recorded with you at pickup."],
+      ["Transport", "Your car is loaded onto a dedicated vehicle carrier and secured."],
+      ["Delivery", "The car is delivered to your door and inspected with you on handover."]
+    ],
+    faq: [
+      ["How do you transport cars?", "Cars are moved on dedicated vehicle carriers. We have more than 20 of them, and the car is secured for the entire journey."],
+      ["Which documents should I keep ready?", "Keep copies of the RC and insurance in the car and carry the originals yourself. Our team will confirm anything else needed for your route."],
+      ["Can you move my car along with my household goods?", "Yes. Car transportation can be combined with your home shifting so everything is planned together."],
+      ["Do you deliver cars outside Maharashtra?", "Yes, we deliver cars door to door anywhere in India."]
+    ]
+  }
+];
+
+/* --------------------------------------------------------------------- AREAS */
+// intro, local notes and FAQs are written per area so each page has its own content.
+const AREAS = [
+  {
+    id: "virar", side: "West", locality: "Vasai-Virar", region: "Palghar district",
+    areas: ["Virar West", "Virar East", "Agashi", "Bolinj", "Arnala", "Global City", "Manvelpada", "Vasai", "Nalasopara", "Palghar"],
+    intro: [
+      "Virar is home to our head office on Agashi Road, and the Konnect team here shifts homes and offices across both sides of the railway line, from the large housing complexes of Global City to bungalows in Bolinj, Agashi and Arnala.",
+      "Many families in Virar move here from the city or move onward to Mumbai, Thane, Pune or other states, so a large share of our Virar work is longer-distance shifting with door-to-door delivery."
+    ],
+    notes: [
+      ["Moves to and from the city", "Moves between Virar and central or south Mumbai cover a long distance on busy roads. We plan departure times so the truck reaches the destination when the society allows unloading."],
+      ["New high-rise societies", "Newer towers in Virar West and Global City usually need a society NOC and a booked service lift. Arrange these early and we will plan the loading slot around them."],
+      ["Bungalows and older houses", "Independent houses in Agashi, Bolinj and Arnala often have narrow access lanes, so we may use a smaller vehicle to shuttle goods to the main truck."]
+    ],
+    faq: [
+      ["Do you shift households from Virar to Mumbai city?", "Yes. We regularly plan moves from Virar to the western suburbs and to central and south Mumbai, timing the journey around society loading rules at both ends."],
+      ["Is your head office in Virar?", "Yes. Our head office is at Shop No.2, Tulsi CHS, near Central Bank, Agashi Road, Virar West, and it is open 24 hours."]
+    ]
+  },
+  {
+    id: "nalasopara", side: "West", locality: "Vasai-Virar", region: "Palghar district",
+    areas: ["Nalasopara West", "Nalasopara East", "Sriprastha", "Achole", "Tulinj", "Vasai West", "Vasai East", "Virar", "Naigaon"],
+    intro: [
+      "Our Sriprastha Complex branch serves families and businesses across Nalasopara East and West, Achole, Tulinj, Vasai and Naigaon, with quick pickups for local shifting within the Vasai-Virar belt.",
+      "Being a short distance from our Virar head office, the Nalasopara team can draw on extra staff and vehicles for bigger moves and long-distance shifting."
+    ],
+    notes: [
+      ["East–West crossings", "Crossing between Nalasopara East and West means going over the railway line, which gets congested at peak hours. We schedule local moves to avoid the worst traffic."],
+      ["Dense residential lanes", "Many buildings in Achole, Tulinj and Sriprastha stand on narrow lanes, so we check vehicle access in advance and use a smaller vehicle where needed."],
+      ["Monsoon moves", "Low-lying parts of Vasai-Virar can see waterlogging in the monsoon. Goods are wrapped in waterproof covering, and we keep a flexible date if roads flood."]
+    ],
+    faq: [
+      ["Do you do same-day shifting within Nalasopara?", "Yes. Local moves within Nalasopara, Vasai and Virar are usually completed in a single day."],
+      ["Do you move from Nalasopara to Thane or Pune?", "Yes. We offer door-to-door shifting from Nalasopara to Thane, Pune and anywhere in India."]
+    ]
+  },
+  {
+    id: "dahisar", side: "West", locality: "Mumbai", region: "Mumbai Suburban",
+    areas: ["Dahisar West", "Dahisar East", "Borivali", "Kandivali", "Mira Road", "Bhayandar", "Rawalpada", "Anand Nagar", "Kashimira"],
+    intro: [
+      "Our branch at Magnum Heights on LT Road, Dahisar West, sits at the northern edge of Mumbai, between the western suburbs and Mira-Bhayandar.",
+      "From here we handle moves within Dahisar, Borivali and Kandivali, moves across the city boundary to Mira Road, Bhayandar and Kashimira, and onward shifting towards Thane and Gujarat."
+    ],
+    notes: [
+      ["Crossing the Dahisar check naka", "Moves to Mira Road, Bhayandar or Thane pass the Dahisar check naka, which gets heavily congested. We plan timing to avoid the peak hours."],
+      ["Society rules in Borivali and Kandivali", "Large housing societies often restrict shifting to certain hours and ask for advance notice. Share your society's rules and we will work within them."],
+      ["Moves toward Gujarat", "Dahisar is on the route north, which makes it a natural pickup point for household and vehicle moves to Gujarat and beyond."]
+    ],
+    faq: [
+      ["Do you shift from Dahisar to Mira Road or Bhayandar?", "Yes. Moves between Dahisar and Mira-Bhayandar are some of our most common local moves and are usually completed the same day."],
+      ["Can you move my car from Dahisar to another state?", "Yes. We move cars and bikes door to door from Dahisar to anywhere in India."]
+    ]
+  },
+  {
+    id: "malad", side: "East", locality: "Mumbai", region: "Mumbai Suburban",
+    areas: ["Malad East", "Malad West", "Kurar Village", "Dindoshi", "Kandivali East", "Goregaon East", "Marve", "Orlem", "Malvani"],
+    intro: [
+      "Our branch in Kurar Village, Malad East, covers both sides of Malad as well as Dindoshi, Kandivali East and Goregaon East.",
+      "The area mixes high-rise residential towers, older chawls and commercial offices, so our Malad team handles everything from flat shifting in large societies to office relocation along the Western Express Highway."
+    ],
+    notes: [
+      ["High-rise towers", "Many Malad East and Dindoshi societies have strict shifting hours and service lift bookings. We plan the loading slot with your society in advance."],
+      ["Offices near the highway", "Commercial buildings near the Western Express Highway often allow moves only after office hours. We can schedule office shifting for evenings or weekends."],
+      ["Malad West lanes", "Areas such as Orlem, Malvani and Marve have narrower roads, so we confirm vehicle access before moving day."]
+    ],
+    faq: [
+      ["Do you shift offices in Malad?", "Yes. We relocate offices in Malad and nearby areas, scheduling the move outside working hours where needed to reduce downtime."],
+      ["Can you shift a flat in a high-rise society in Malad?", "Yes. We work within your society's shifting hours and service lift booking. Let us know the rules when you book."]
+    ]
+  },
+  {
+    id: "goregaon", side: "West", locality: "Mumbai", region: "Mumbai Suburban",
+    areas: ["Goregaon West", "Goregaon East", "Jawahar Nagar", "Bangur Nagar", "Motilal Nagar", "Aarey Colony", "Oshiwara", "Jogeshwari", "Malad"],
+    intro: [
+      "From our S.V. Road branch in Jawahar Nagar, we shift homes and offices across Goregaon East and West, from established neighbourhoods like Bangur Nagar and Motilal Nagar to the newer towers in Goregaon East.",
+      "Goregaon East is also a major office district, so the Goregaon team regularly handles commercial relocation as well as household moves."
+    ],
+    notes: [
+      ["S.V. Road and Link Road traffic", "S.V. Road and Link Road are congested for much of the day. We plan routes and timing so loading is not held up."],
+      ["Corporate offices in Goregaon East", "Offices along the Western Express Highway usually set specific hours for moves and goods lift use. We coordinate with building management for you."],
+      ["Older housing colonies", "Buildings in Motilal Nagar and Jawahar Nagar may not have lifts, so we assign enough staff to carry goods safely by stairs."]
+    ],
+    faq: [
+      ["Do you move offices in Goregaon East?", "Yes. We relocate offices in Goregaon East and coordinate with building management on move timings and goods lift use."],
+      ["Can you shift goods from a building without a lift?", "Yes. We assign extra staff for staircase carrying. Tell us the floor when you book so the quote is accurate."]
+    ]
+  },
+  {
+    id: "andheri", side: "West", locality: "Mumbai", region: "Mumbai Suburban",
+    areas: ["Andheri West", "Andheri East", "Lokhandwala", "Versova", "Oshiwara", "Four Bungalows", "JB Nagar", "Marol", "Chakala", "Juhu"],
+    intro: [
+      "Our branch in Lokhandwala Complex, Andheri West, handles apartment shifting across Andheri West, Versova, Oshiwara and Four Bungalows, and office relocation around Marol, Chakala and JB Nagar in Andheri East.",
+      "Andheri has a large population of working professionals who move between rented homes, so the team here regularly handles quick local moves and longer moves to other cities."
+    ],
+    notes: [
+      ["Rented flats and society rules", "Many Andheri West towers ask for a society NOC and fixed shifting hours. Share these early and we will schedule the loading slot around them."],
+      ["Andheri East offices", "Commercial buildings around Marol, Chakala and the airport area often allow moves only after working hours. We can shift your office in the evening or at the weekend."],
+      ["Crossing between East and West", "Moving between Andheri East and West means crossing the railway line, which is slow at peak hours. We time local moves to avoid it."]
+    ],
+    faq: [
+      ["Do you provide local house shifting within Andheri?", "Yes. Our Andheri team handles local shifting within Andheri and nearby areas such as Lokhandwala, Versova and Oshiwara, usually completed the same day."],
+      ["Do you shift offices in Andheri East?", "Yes. We relocate offices around Marol, Chakala and JB Nagar, and can work outside office hours to reduce downtime."]
+    ]
+  },
+  {
+    id: "santacruz", side: "West", locality: "Mumbai", region: "Mumbai Suburban",
+    areas: ["Santacruz West", "Santacruz East", "Khar", "Bandra", "Vile Parle", "Juhu", "Kalina", "BKC", "Vakola"],
+    intro: [
+      "Our S.V. Road branch serves Santacruz, Khar, Bandra, Vile Parle and Juhu, along with Kalina, Vakola and the Bandra Kurla Complex (BKC) on the east side.",
+      "Homes in this part of Mumbai often hold furniture, artwork and electronics that need careful packing, and the area's offices, especially around BKC, need well-planned commercial moves."
+    ],
+    notes: [
+      ["Careful packing for valuable items", "Artwork, mirrors, glass tables and expensive electronics are packed individually with extra cushioning and, where needed, wooden crating."],
+      ["BKC and Kalina offices", "Office buildings in BKC typically have strict rules on move timings, goods lifts and entry permissions. We plan the move with building management."],
+      ["Narrow lanes in Khar and Santacruz West", "Some older lanes cannot take a large truck, so we shuttle goods with a smaller vehicle to the main truck."]
+    ],
+    faq: [
+      ["Do you pack expensive furniture and artwork?", "Yes. Valuable and fragile items are packed individually with extra cushioning, and wooden crating can be arranged where needed."],
+      ["Do you relocate offices in BKC?", "Yes. We plan BKC office moves around building rules on timings, goods lifts and entry permissions."]
+    ]
+  },
+  {
+    id: "dadar", side: "East", locality: "Mumbai", region: "Mumbai City",
+    areas: ["Dadar East", "Dadar West", "Matunga", "Parel", "Lower Parel", "Prabhadevi", "Wadala", "Sion", "Worli", "Mahim"],
+    intro: [
+      "From Dada Saheb Phalke Marg in Dadar East, our Dadar branch covers South-Central Mumbai: Matunga, Parel, Lower Parel, Worli, Prabhadevi, Wadala, Sion and Mahim.",
+      "This is one of the oldest parts of the city, where traditional chawls and older buildings stand next to new towers and offices, so each move needs a different approach."
+    ],
+    notes: [
+      ["Old buildings without lifts", "Many buildings in Dadar, Matunga and Parel have no lift and narrow staircases. We send enough trained staff to carry goods safely, and dismantle furniture that will not fit."],
+      ["Narrow lanes and busy markets", "Areas around the Dadar market and station are crowded for most of the day, so we often load early in the morning or late in the evening."],
+      ["Towers in Lower Parel and Worli", "New high-rise towers have strict shifting rules and service lift bookings. We plan the slot with your society in advance."]
+    ],
+    faq: [
+      ["Can you shift from an old building without a lift in Dadar?", "Yes. We assign extra staff for staircase carrying and dismantle large furniture where needed. Mention the floor when you book."],
+      ["Do you shift from Dadar to the suburbs or other cities?", "Yes. We move households from Dadar to any part of Mumbai, Thane and Navi Mumbai, and door to door anywhere in India."]
+    ]
+  }
+];
+
+/* ---------------------------------------------------------------- TEMPLATE */
+const shellSrc = fs.readFileSync("packers-and-movers-andheri.html", "utf8");
+const headTail = shellSrc.slice(shellSrc.indexOf('  <meta name="theme-color"'), shellSrc.indexOf("</head>"));
+const bodyPre = shellSrc.slice(shellSrc.indexOf("</head>"), shellSrc.indexOf("  <main"));
+const bodyPost = shellSrc.slice(shellSrc.indexOf("</main>") + "</main>".length);
+
+const chev = '<i class="fa-solid fa-chevron-right" style="font-size:.6rem"></i>';
+const check = items => `<ul class="check-list">${items.map(i => `<li><i class="fa-solid fa-circle-check"></i>${esc(i)}</li>`).join("")}</ul>`;
+const accordion = faq => `<div class="accordion" data-accordion data-reveal="right">${faq.map(([q, a], i) =>
+  `<div class="accordion__item${i ? "" : " is-open"}"><button class="accordion__btn" aria-expanded="${!i}">${esc(q)}<span class="accordion__icon"><i class="fa-solid fa-plus"></i></span></button><div class="accordion__panel"><div><p>${esc(a)}</p></div></div></div>`).join("")}</div>`;
+const faqLd = faq => ({ "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
+const crumbsLd = list => ({ "@type": "BreadcrumbList", itemListElement: list.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) });
+const ORG = { "@id": SITE + "/#organization" };
+
+function head({ title, desc, url, ogAlt, ld, geo }) {
+  return `<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(desc)}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Konnect Packers And Movers">
+  <link rel="canonical" href="${SITE}${url}">
+  <link rel="alternate" hreflang="en-IN" href="${SITE}${url}">
+  <link rel="alternate" hreflang="x-default" href="${SITE}${url}">
+${geo ? `  <meta name="geo.region" content="IN-MH">
+  <meta name="geo.placename" content="${esc(geo.name)}">
+  <meta name="geo.position" content="${geo.lat};${geo.lng}">
+  <meta name="ICBM" content="${geo.lat}, ${geo.lng}">
+` : ""}  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Konnect Packers And Movers">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(desc)}">
+  <meta property="og:url" content="${SITE}${url}">
+  <meta property="og:image" content="${SITE}/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${esc(ogAlt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(desc)}">
+  <meta name="twitter:image" content="${SITE}/og-image.png">
+  <link rel="manifest" href="site.webmanifest">
+  <script type="application/ld+json">
+${JSON.stringify({ "@context": "https://schema.org", "@graph": ld })}
+  </script>
+${headTail}`;
+}
+
+const hero = (eyebrowIcon, eyebrow, h1, lead, crumbs) => `
+    <section class="page-hero">
+      <div class="hero__grid-bg"></div>
+      <div class="container">
+        <span class="eyebrow" data-reveal="up"><i class="fa-solid ${eyebrowIcon}"></i> ${esc(eyebrow)}</span>
+        <h1 data-reveal="up" style="--delay:.1s">${esc(h1[0])} <span class="text-gradient">${esc(h1[1])}</span></h1>
+        <p data-reveal="up" style="--delay:.2s">${esc(lead)}</p>
+        <nav class="breadcrumb" aria-label="Breadcrumb" data-reveal="up" style="--delay:.3s">${crumbs.map(([n, u], i) => i === crumbs.length - 1 ? `<span>${esc(n)}</span>` : `<a href="${u}">${esc(n)}</a>${chev}`).join("")}</nav>
+      </div>
+    </section>`;
+
+const faqSection = (title, faq, tel, label) => `
+    <section class="section" id="faq">
+      <div class="container split" style="align-items:start">
+        <div class="section-head section-head--left" data-reveal="left">
+          <span class="eyebrow"><i class="fa-solid fa-circle-question"></i> FAQ</span>
+          <h2>${title}</h2>
+          <a href="tel:+91${tel}" class="btn btn--dark" style="margin-top:1.5rem">${esc(label)} <i class="fa-solid fa-headset"></i></a>
+        </div>
+        ${accordion(faq)}
+      </div>
+    </section>`;
+
+const page = (dataPage, headHtml, mainHtml) =>
+  headHtml + bodyPre.replace(/<body data-page="[^"]*">/, `<body data-page="${dataPage}">`) + `  <main id="main">${mainHtml}\n  </main>` + bodyPost;
+
+/* ------------------------------------------------------------ BUILD SERVICES */
+const svcLink = s => `/${s.slug}`;
+for (const s of SERVICES) {
+  const url = svcLink(s);
+  const others = SERVICES.filter(o => o !== s);
+  const ld = [
+    { "@type": "Service", "@id": `${SITE}${url}#service`, name: `${s.name} in Mumbai`, serviceType: s.name, description: s.desc, provider: ORG,
+      areaServed: [{ "@type": "City", name: "Mumbai" }, { "@type": "City", name: "Thane" }, { "@type": "City", name: "Navi Mumbai" }, { "@type": "Country", name: "India" }], url: SITE + url },
+    { "@type": "WebPage", "@id": `${SITE}${url}#webpage`, url: SITE + url, name: s.title, description: s.desc, inLanguage: "en-IN", isPartOf: { "@id": SITE + "/#website" }, about: { "@id": `${SITE}${url}#service` } },
+    crumbsLd([["Home", "/"], ["Services", "/services"], [s.name, url]]),
+    faqLd(s.faq)
+  ];
+  const main = hero(ICON[s.id], `Services · ${s.name}`, s.h1, s.lead, [["Home", "/"], ["Services", "/services"], [s.name]]) + `
+
+    <section class="section">
+      <div class="container split" style="align-items:start">
+        <div data-reveal="left">
+          <h2>${esc(s.name)} with <span class="text-gradient">Konnect</span></h2>
+          ${s.intro.map(p => `<p>${esc(p)}</p>`).join("\n          ")}
+          <h3>What's included</h3>
+          ${check(s.includes)}
+          <p><a href="/contact?type=${s.id}#quote" class="btn btn--primary">Get a free ${esc(s.name.toLowerCase())} quote <i class="fa-solid fa-arrow-right"></i></a></p>
+        </div>
+        <div class="service-row__visual" data-reveal="right">
+          <img src="assets/images/illustrations/${s.img[0]}" width="400" height="300" alt="${esc(s.img[1])}" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <span class="eyebrow"><i class="fa-solid fa-list-ol"></i> How it works</span>
+          <h2>How Our ${esc(s.name)} <span class="text-gradient">Works</span></h2>
+        </div>
+        <div class="grid grid--4">${s.steps.map(([t, d], i) => `<article class="service-card" data-reveal="up"><div class="service-card__icon"><span>${i + 1}</span></div><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join("")}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <span class="eyebrow"><i class="fa-solid fa-map-location-dot"></i> Near you</span>
+          <h2>${esc(s.name)} From <span class="text-gradient">8 Local Branches</span></h2>
+          <p>Book through your nearest branch: ${AREAS.map(a => `<a href="/packers-and-movers-${a.id}">${esc(BRANCH[a.id].name)}</a>`).join(" · ")}. Indicative charges are on our <a href="/pricing">pricing page</a>.</p>
+        </div>
+      </div>
+    </section>
+` + faqSection(`${esc(s.name)}: <span class="text-gradient">Common Questions</span>`, s.faq, MAIN_TEL, "Call 87796 71701") + `
+
+    <section class="section section--alt" style="padding-top:3rem;padding-bottom:3rem">
+      <div class="container">
+        <h2 style="font-size:1.3rem">Other services</h2>
+        <p>${others.map(o => `<a href="${svcLink(o)}">${esc(o.name)} in Mumbai</a>`).join(" · ")} · <a href="/services#loading">Loading &amp; Unloading</a> · <a href="/services">All services</a></p>
+      </div>
+    </section>`;
+  fs.writeFileSync(`${s.slug}.html`, page("services", head({ title: s.title, desc: s.desc, url, ogAlt: `Konnect Packers And Movers – ${s.name.toLowerCase()} in Mumbai`, ld }), main));
+  console.log("service", s.slug);
+}
+
+/* --------------------------------------------------------------- BUILD AREAS */
+for (const a of AREAS) {
+  const b = BRANCH[a.id], url = `/packers-and-movers-${a.id}`, N = b.name, tel = b.phone;
+  const isHead = !!b.head;
+  const where = a.locality === "Mumbai" ? `${N}, Mumbai` : N;
+  const title = `Packers and Movers in ${N} – Konnect | Call ${fmtTel(tel).slice(4)}`;
+  const desc = `Konnect ${isHead ? "head office" : "branch"} in ${N} ${a.side}: home & office shifting, packing, bike & car transport in ${a.areas.slice(2, 4).join(", ")} & nearby. Open 24x7. Free quote.`;
+  const faq = [
+    ...a.faq,
+    [`How much do packers and movers charge in ${N}?`, `Charges depend on the volume of goods, distance, floor and lift access. See our price ranges on the pricing page, or call our ${N} branch on ${tel} for a free, exact quote with no hidden charges.`],
+    [`Is your ${N} branch open on weekends?`, "Yes. Our office is open 24 hours, all 7 days of the week."]
+  ];
+  const street = b.address.split(", ").filter(p => !/^(Mumbai|Vasai-Virar|Virar|Maharashtra)\b/.test(p)).join(", ");
+  const pin = (b.address.match(/\b(\d{6})\b/) || [])[1];
+  const ld = [
+    { "@type": "MovingCompany", "@id": `${SITE}${url}#business`, name: `Konnect Packers And Movers – ${N}`, url: SITE + url, image: SITE + "/og-image.png", logo: SITE + "/assets/images/logo.png",
+      telephone: "+91-" + tel, email: "info@konnectpackers.com", priceRange: "₹₹",
+      address: { "@type": "PostalAddress", streetAddress: street, addressLocality: a.locality, addressRegion: "Maharashtra", postalCode: pin, addressCountry: "IN" },
+      geo: { "@type": "GeoCoordinates", latitude: b.lat, longitude: b.lng }, hasMap: `https://maps.google.com/?cid=${b.cid}`,
+      openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "00:00", closes: "23:59" },
+      areaServed: a.areas.map(n => ({ "@type": "Place", name: n })), parentOrganization: ORG },
+    { "@type": "WebPage", "@id": `${SITE}${url}#webpage`, url: SITE + url, name: title, description: desc, inLanguage: "en-IN", isPartOf: { "@id": SITE + "/#website" }, about: { "@id": `${SITE}${url}#business` } },
+    crumbsLd([["Home", "/"], ["Branches", "/branches"], [N, url]]),
+    faqLd(faq)
+  ];
+  const others = AREAS.filter(o => o !== a);
+  const main = hero("fa-location-dot", `${isHead ? "Head Office" : "Branch"} · ${N}`, ["Packers and Movers", `in ${N}`],
+    `Home and office shifting in ${N} and nearby areas by a local Konnect team, backed by 20+ years of experience. Open 24 hours.`,
+    [["Home", "/"], ["Branches", "/branches"], [N]]) + `
+
+    <section class="section">
+      <div class="container split" style="align-items:start">
+        <div data-reveal="left">
+          <span class="eyebrow"><i class="fa-solid fa-truck-fast"></i> Local Movers</span>
+          <h2>Movers and Packers <span class="text-gradient">Near You in ${esc(N)}</span></h2>
+          ${a.intro.map(p => `<p>${esc(p)}</p>`).join("\n          ")}
+          <h3>Areas we serve from our ${esc(N)} ${isHead ? "head office" : "branch"}</h3>
+          ${check(a.areas)}
+        </div>
+        <address class="service-card" data-reveal="right" style="font-style:normal">
+          <h2 style="font-size:1.4rem">Konnect Packers And Movers – ${esc(N)}</h2>
+          <p><i class="fa-solid fa-location-dot"></i> ${esc(b.address)}</p>
+          <p><i class="fa-solid fa-phone"></i> <a href="tel:+91${tel}">${fmtTel(tel)}</a></p>
+          <p><i class="fa-solid fa-envelope"></i> <a href="mailto:info@konnectpackers.com">info@konnectpackers.com</a></p>
+          <p><i class="fa-solid fa-clock"></i> Open 24 hours, 7 days</p>
+          <p><a class="btn btn--primary btn--sm" href="https://maps.google.com/?cid=${b.cid}" target="_blank" rel="noopener">Get directions <i class="fa-solid fa-diamond-turn-right"></i></a>
+             <a class="btn btn--dark btn--sm" href="/contact#quote">Free quote</a></p>
+          <iframe title="Map of Konnect Packers And Movers ${esc(N)}" src="https://maps.google.com/maps?q=${b.lat},${b.lng}&z=15&output=embed" width="100%" height="240" style="border:0;border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </address>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <span class="eyebrow"><i class="fa-solid fa-clipboard-check"></i> Local know-how</span>
+          <h2>Shifting in ${esc(N)}: <span class="text-gradient">What We Plan For</span></h2>
+        </div>
+        <div class="grid grid--3">${a.notes.map(([t, d]) => `<article class="service-card" data-reveal="up"><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join("")}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <span class="eyebrow"><i class="fa-solid fa-boxes-stacked"></i> Services</span>
+          <h2>Our Shifting Services <span class="text-gradient">in ${esc(N)}</span></h2>
+          <p>Every service is available from our ${esc(N)} ${isHead ? "head office" : "branch"}. See indicative charges on our <a href="/pricing">pricing page</a>.</p>
+        </div>
+        <div class="grid grid--3">${[...SERVICES.map(s => [s.id, s.name, svcLink(s)]), ["loading", "Loading & Unloading", "/services#loading"]].map(([id, n, href]) =>
+          `<article class="service-card" data-reveal="up"><div class="service-card__icon"><i class="fa-solid ${ICON[id]}"></i></div><h3>${esc(n)} in ${esc(N)}</h3><a class="service-card__link" href="${href}">Learn more <i class="fa-solid fa-arrow-right"></i></a></article>`).join("")}</div>
+      </div>
+    </section>
+` + faqSection(`Shifting in ${esc(N)}: <span class="text-gradient">Common Questions</span>`, faq, tel, `Call ${N} ${isHead ? "head office" : "branch"}`) + `
+
+    <section class="section section--alt" style="padding-top:3rem;padding-bottom:3rem">
+      <div class="container">
+        <h2 style="font-size:1.3rem">Our other branches</h2>
+        <p>${others.map(o => `<a href="/packers-and-movers-${o.id}">Packers and movers in ${esc(BRANCH[o.id].name)}</a>`).join(" · ")}</p>
+      </div>
+    </section>`;
+  fs.writeFileSync(`packers-and-movers-${a.id}.html`, page("branches", head({ title, desc, url, ogAlt: `Konnect Packers And Movers – packers and movers in ${N}`, ld, geo: { name: N, lat: b.lat, lng: b.lng } }), main));
+  console.log("area", a.id);
+}

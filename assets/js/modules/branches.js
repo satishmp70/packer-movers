@@ -15,7 +15,7 @@
   function chips() {
     document.querySelectorAll("[data-branch-chips]").forEach(el => {
       el.innerHTML = c().branches.map(b =>
-        `<a href="branches.html#${b.id}" class="branch-chip${b.head ? " is-head" : ""}"><i class="fa-solid fa-location-dot"></i>${b.name}${b.head ? " <small>HQ</small>" : ""}</a>`
+        `<a href="/packers-and-movers-${b.id}" class="branch-chip${b.head ? " is-head" : ""}"><i class="fa-solid fa-location-dot"></i>${b.name}${b.head ? " <small>HQ</small>" : ""}</a>`
       ).join("");
     });
   }
@@ -27,7 +27,7 @@
         <article class="branch-card${b.head ? " branch-card--head" : ""}" id="${b.id}" data-branch="${b.id}" data-reveal="up" style="--delay:${(i % 4) * 0.06}s">
           <div class="branch-card__top">
             <span class="branch-card__icon"><i class="fa-solid ${b.head ? "fa-building-flag" : "fa-location-dot"}"></i></span>
-            <div><h3>${b.name}</h3><span class="badge">${b.label}</span></div>
+            <div><h3><a href="/packers-and-movers-${b.id}">Packers and Movers ${b.name}</a></h3><span class="badge">${b.label}</span></div>
           </div>
           <p>${b.address}</p>
           <ul class="branch-card__meta">
