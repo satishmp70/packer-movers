@@ -11,7 +11,7 @@
 const fs = require("fs"), path = require("path"), vm = require("vm");
 process.chdir(process.argv[2] || ".");
 const SITE = "https://konnectpackers.com";
-const MAIN_TEL = "8779671701";
+const MAIN_TEL = "7775999941";
 
 // Branch details come from config.js so there is one source of truth.
 const ctx = { window: {} }; ctx.window = ctx; vm.createContext(ctx);
@@ -43,7 +43,7 @@ const SERVICES = [
       ["Unload & unpack", "We unload, reassemble furniture and unpack, so you can settle in on the same day for local moves."]
     ],
     faq: [
-      ["How much does home shifting cost in Mumbai?", "Total household relocation typically costs Rs. 10,000 – Rs. 44,000, depending on the volume of goods, distance, floor and lift access. Use our cost calculator on the pricing page, or call 87796 71701 for an exact quote."],
+      ["How much does home shifting cost in Mumbai?", "Total household relocation typically costs Rs. 10,000 – Rs. 44,000, depending on the volume of goods, distance, floor and lift access. Use our cost calculator on the pricing page, or call 77759 99941 for an exact quote."],
       ["How long does a local house shift take?", "Most local moves within Mumbai are packed, moved and unloaded in a single day. Larger homes may need a separate packing day."],
       ["Do you shift households to other cities?", "Yes. We provide domestic household shifting across India with door-to-door delivery, and can move your bike or car along with your goods."],
       ["How should I prepare before the movers arrive?", "Book your society's lift and loading time if needed, keep jewellery, cash and documents with you, empty and defrost the fridge a day before, and set aside anything you do not want packed."]
@@ -121,7 +121,7 @@ const SERVICES = [
       ["Can you shift our office over a weekend or at night?", "Yes. We can schedule the move outside your working hours to reduce downtime. Discuss timing with your shifting consultant."],
       ["Do you move offices to other states?", "Yes. Our network supports interstate and long-distance office relocation."],
       ["How is IT equipment protected?", "Computers and electronics are packed individually with cushioning and kept upright in the vehicle. We recommend you back up your data before the move."],
-      ["How do I get an office shifting quote?", "Call 87796 71701 or use the quote form. A consultant will arrange a survey and give you a clear quote."]
+      ["How do I get an office shifting quote?", "Call 77759 99941 or use the quote form. A consultant will arrange a survey and give you a clear quote."]
     ]
   },
   {
@@ -180,10 +180,27 @@ const SERVICES = [
 // intro, local notes and FAQs are written per area so each page has its own content.
 const AREAS = [
   {
+    id: "mira-road", seoName: "Mira Road", side: "East", locality: "Mira Bhayandar", region: "Thane district",
+    areas: ["Mira Road East", "Bhayandar East", "Bhayandar West", "Kashimira", "Shanti Nagar", "Naya Nagar", "Beverly Park", "Kanakia", "Golden Nest", "Uttan"],
+    intro: [
+      "Mira Road East is home to our head office at Puja Pushp CHS on Deepak Hospital Road, Indralok Phase 4. The team here handles home and office shifting across Mira Road and Bhayandar, and coordinates every Konnect branch from Virar to Dadar.",
+      "Mira Road and Bhayandar sit between Mumbai, Thane and the Vasai-Virar belt, so much of our work here is moves into the western suburbs, across Ghodbunder Road to Thane, and long-distance shifting with door-to-door delivery."
+    ],
+    notes: [
+      ["Large housing complexes", "Townships and societies in Shanti Nagar, Beverly Park and Kanakia usually ask for advance notice, fixed shifting hours and a booked service lift. Share the rules and we plan the loading slot around them."],
+      ["Kashimira and the Dahisar check naka", "Moves towards Mumbai pass Kashimira and the Dahisar check naka, which are congested for much of the day. We time departures to avoid the peak hours."],
+      ["Moves to Thane via Ghodbunder Road", "Ghodbunder Road has heavy-vehicle timing restrictions and frequent traffic. We plan the route and timing so your goods reach Thane when the society allows unloading."]
+    ],
+    faq: [
+      ["Where is the Konnect Packers And Movers head office?", "Our head office is at Shop No. 05, Puja Pushp CHS, Deepak Hospital Road, Indralok Phase 4, Mira Road East, Mira Bhayandar 401105, near Orange Hospital. It is open 24 hours, and all enquiries are handled from here."],
+      ["Do you shift from Mira Road or Bhayandar to Mumbai and Thane?", "Yes. We move households and offices from Mira Road and Bhayandar to any part of Mumbai, Thane and Navi Mumbai, and door to door anywhere in India."]
+    ]
+  },
+  {
     id: "virar", side: "West", locality: "Vasai-Virar", region: "Palghar district",
     areas: ["Virar West", "Virar East", "Agashi", "Bolinj", "Arnala", "Global City", "Manvelpada", "Vasai", "Nalasopara", "Palghar"],
     intro: [
-      "Virar is home to our head office on Agashi Road, and the Konnect team here shifts homes and offices across both sides of the railway line, from the large housing complexes of Global City to bungalows in Bolinj, Agashi and Arnala.",
+      "Our Virar branch is on Agashi Road, and the Konnect team here shifts homes and offices across both sides of the railway line, from the large housing complexes of Global City to bungalows in Bolinj, Agashi and Arnala.",
       "Many families in Virar move here from the city or move onward to Mumbai, Thane, Pune or other states, so a large share of our Virar work is longer-distance shifting with door-to-door delivery."
     ],
     notes: [
@@ -193,7 +210,7 @@ const AREAS = [
     ],
     faq: [
       ["Do you shift households from Virar to Mumbai city?", "Yes. We regularly plan moves from Virar to the western suburbs and to central and south Mumbai, timing the journey around society loading rules at both ends."],
-      ["Is your head office in Virar?", "Yes. Our head office is at Shop No.2, Tulsi CHS, near Central Bank, Agashi Road, Virar West, and it is open 24 hours."]
+      ["Where is your Virar branch?", "Our Virar branch is at Shop No.2, Tulsi CHS, near Central Bank, Agashi Road, Virar West, and it is open 24 hours."]
     ]
   },
   {
@@ -201,7 +218,7 @@ const AREAS = [
     areas: ["Nalasopara West", "Nalasopara East", "Sriprastha", "Achole", "Tulinj", "Vasai West", "Vasai East", "Virar", "Naigaon"],
     intro: [
       "Our Sriprastha Complex branch serves families and businesses across Nalasopara East and West, Achole, Tulinj, Vasai and Naigaon, with quick pickups for local shifting within the Vasai-Virar belt.",
-      "Being a short distance from our Virar head office, the Nalasopara team can draw on extra staff and vehicles for bigger moves and long-distance shifting."
+      "Being a short distance from our Virar branch, the Nalasopara team can draw on extra staff and vehicles for bigger moves and long-distance shifting."
     ],
     notes: [
       ["East–West crossings", "Crossing between Nalasopara East and West means going over the railway line, which gets congested at peak hours. We schedule local moves to avoid the worst traffic."],
@@ -448,12 +465,12 @@ for (const s of SERVICES) {
       <div class="container">
         <div class="section-head" data-reveal="up">
           <span class="eyebrow"><i class="fa-solid fa-map-location-dot"></i> Near you</span>
-          <h2>${esc(s.name)} From <span class="text-gradient">8 Local Branches</span></h2>
-          <p>Book through your nearest branch: ${AREAS.map(a => `<a href="/packers-and-movers-${a.id}">${esc(BRANCH[a.id].name)}</a>`).join(" · ")}. Indicative charges are on our <a href="/pricing">pricing page</a>.</p>
+          <h2>${esc(s.name)} From <span class="text-gradient">${AREAS.length} Local Offices</span></h2>
+          <p>Book through your nearest office: ${AREAS.map(a => `<a href="/packers-and-movers-${a.id}">${esc(a.seoName || BRANCH[a.id].name)}</a>`).join(" · ")}. Indicative charges are on our <a href="/pricing">pricing page</a>.</p>
         </div>
       </div>
     </section>
-` + faqSection(`${esc(s.name)}: <span class="text-gradient">Common Questions</span>`, s.faq, MAIN_TEL, "Call 87796 71701") + `
+` + faqSection(`${esc(s.name)}: <span class="text-gradient">Common Questions</span>`, s.faq, MAIN_TEL, "Call 77759 99941") + `
 
     <section class="section section--alt" style="padding-top:3rem;padding-bottom:3rem">
       <div class="container">
@@ -461,31 +478,33 @@ for (const s of SERVICES) {
         <p>${others.map(o => `<a href="${svcLink(o)}">${esc(o.name)} in Mumbai</a>`).join(" · ")} · <a href="/services">All services</a></p>
       </div>
     </section>`;
-  fs.writeFileSync(`${s.slug}.html`, page("services", head({ title: s.title, desc: s.desc, url, ogAlt: `Konnect Packers And Movers – ${s.name.toLowerCase()} in Mumbai`, ld, keywords: SVC_KEYWORDS[s.id], geo: { name: "Mumbai", lat: 19.4508057, lng: 72.8069571 } }), main));
+  fs.writeFileSync(`${s.slug}.html`, page("services", head({ title: s.title, desc: s.desc, url, ogAlt: `Konnect Packers And Movers – ${s.name.toLowerCase()} in Mumbai`, ld, keywords: SVC_KEYWORDS[s.id], geo: { name: "Mumbai", lat: 19.3031124, lng: 72.8705676 } }), main));
   console.log("service", s.slug);
 }
 
 /* --------------------------------------------------------------- BUILD AREAS */
 for (const a of AREAS) {
-  const b = BRANCH[a.id], url = `/packers-and-movers-${a.id}`, N = b.name, tel = b.phone;
-  const isHead = !!b.head;
+  const b = BRANCH[a.id], url = `/packers-and-movers-${a.id}`, N = a.seoName || b.name, tel = b.phone;
+  const isHead = !!b.head, side = a.side ? " " + a.side : "";
+  const mapsUrl = b.cid ? `https://maps.google.com/?cid=${b.cid}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Konnect Packers And Movers, " + b.address)}`;
+  const mapQ = b.lat ? `${b.lat},${b.lng}` : encodeURIComponent(b.address);
   const where = a.locality === "Mumbai" ? `${N}, Mumbai` : N;
   let title = `Packers and Movers in ${N} – Konnect | Call ${fmtTel(tel).slice(4)}`;
   if (title.length > 60) title = `Packers and Movers in ${N} | Konnect, Call ${fmtTel(tel).slice(4)}`.replace(" | Konnect, Call", " – Call");
-  let desc = `Konnect ${isHead ? "head office" : "branch"} in ${N} ${a.side}: home & office shifting, packing, bike & car transport in ${a.areas.slice(2, 4).join(", ")} & nearby. Open 24x7. Free quote.`;
+  let desc = `Konnect ${isHead ? "head office" : "branch"} in ${N}${side}: home & office shifting, packing, bike & car transport in ${a.areas.slice(2, 4).join(", ")} & nearby. Open 24x7. Free quote.`;
   if (desc.length > 155) desc = desc.replace(" Free quote.", "");
   const faq = [
     ...a.faq,
-    [`How much do packers and movers charge in ${N}?`, `Charges depend on the volume of goods, distance, floor and lift access. See our price ranges on the pricing page, or call our ${N} branch on ${tel} for a free, exact quote with no hidden charges.`],
-    [`Is your ${N} branch open on weekends?`, "Yes. Our office is open 24 hours, all 7 days of the week."]
+    [`How much do packers and movers charge in ${N}?`, `Charges depend on the volume of goods, distance, floor and lift access. See our price ranges on the pricing page, or call our ${N} ${isHead ? "head office" : "branch"} on ${tel} for a free, exact quote with no hidden charges.`],
+    [`Is your ${N} ${isHead ? "head office" : "branch"} open on weekends?`, "Yes. Our office is open 24 hours, all 7 days of the week."]
   ];
-  const street = b.address.split(", ").filter(p => !/^(Mumbai|Vasai-Virar|Virar|Maharashtra)\b/.test(p)).join(", ");
+  const street = b.address.split(", ").filter(p => !/^(Mumbai|Vasai-Virar|Virar|Mira Bhayandar|Maharashtra)\b/.test(p)).join(", ");
   const pin = (b.address.match(/\b(\d{6})\b/) || [])[1];
   const ld = [
     { "@type": "MovingCompany", "@id": `${SITE}${url}#business`, name: `Konnect Packers And Movers – ${N}`, url: SITE + url, image: SITE + "/og-image.png", logo: SITE + "/assets/images/logo.png",
       telephone: "+91-" + tel, email: b.email || "info@konnectpackers.com", priceRange: "₹₹",
       address: { "@type": "PostalAddress", streetAddress: street, addressLocality: a.locality, addressRegion: "Maharashtra", postalCode: pin, addressCountry: "IN" },
-      geo: { "@type": "GeoCoordinates", latitude: b.lat, longitude: b.lng }, hasMap: `https://maps.google.com/?cid=${b.cid}`,
+      geo: b.lat ? { "@type": "GeoCoordinates", latitude: b.lat, longitude: b.lng } : undefined, hasMap: mapsUrl,
       openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "00:00", closes: "23:59" },
       areaServed: a.areas.map(n => ({ "@type": "Place", name: n })), parentOrganization: ORG },
     { "@type": "WebPage", "@id": `${SITE}${url}#webpage`, url: SITE + url, name: title, description: desc, inLanguage: "en-IN", isPartOf: { "@id": SITE + "/#website" }, about: { "@id": `${SITE}${url}#business` } },
@@ -493,7 +512,7 @@ for (const a of AREAS) {
     faqLd(faq)
   ];
   const others = AREAS.filter(o => o !== a);
-  const keywords = [`packers and movers ${N}`, `movers and packers ${N}`, `packers and movers in ${N} ${a.side}`, `home shifting ${N}`, `house shifting ${N}`, `office shifting ${N}`,
+  const keywords = [`packers and movers ${N}`, `movers and packers ${N}`, ...(a.side ? [`packers and movers in ${N} ${a.side}`] : []), `home shifting ${N}`, `house shifting ${N}`, `office shifting ${N}`,
     `bike transport ${N}`, `car transport ${N}`, `packers and movers near me ${N}`, ...a.areas.slice(1, 6).map(n => `packers and movers ${n}`), `Konnect Packers And Movers ${N}`].join(", ");
   const main = hero("fa-location-dot", `${isHead ? "Head Office" : "Branch"} · ${N}`, ["Packers and Movers", `in ${N}`],
     `Home and office shifting in ${N} and nearby areas by a local Konnect team, backed by 20+ years of experience. Open 24 hours.`,
@@ -514,9 +533,9 @@ for (const a of AREAS) {
           <p><i class="fa-solid fa-phone"></i> <a href="tel:+91${tel}">${fmtTel(tel)}</a></p>
           <p><i class="fa-solid fa-envelope"></i> <a href="mailto:${b.email || "info@konnectpackers.com"}">${b.email || "info@konnectpackers.com"}</a></p>
           <p><i class="fa-solid fa-clock"></i> Open 24 hours, 7 days</p>
-          <p><a class="btn btn--primary btn--sm" href="https://maps.google.com/?cid=${b.cid}" target="_blank" rel="noopener">Get directions <i class="fa-solid fa-diamond-turn-right"></i></a>
+          <p><a class="btn btn--primary btn--sm" href="${esc(mapsUrl)}" target="_blank" rel="noopener">Get directions <i class="fa-solid fa-diamond-turn-right"></i></a>
              <a class="btn btn--dark btn--sm" href="/contact?branch=${a.id}#quote">Free quote</a></p>
-          <button type="button" class="map-facade" data-map-src="https://maps.google.com/maps?q=${b.lat},${b.lng}&z=15&output=embed" data-map-title="Map of Konnect Packers And Movers ${esc(N)}" style="width:100%;height:240px;border:0;border-radius:12px;background:var(--clr-primary-100);color:var(--clr-secondary);font:600 1rem var(--ff-heading);cursor:pointer"><i class="fa-solid fa-map-location-dot"></i> Show map</button>
+          <button type="button" class="map-facade" data-map-src="https://maps.google.com/maps?q=${mapQ}&z=15&output=embed" data-map-title="Map of Konnect Packers And Movers ${esc(N)}" style="width:100%;height:240px;border:0;border-radius:12px;background:var(--clr-primary-100);color:var(--clr-secondary);font:600 1rem var(--ff-heading);cursor:pointer"><i class="fa-solid fa-map-location-dot"></i> Show map</button>
         </address>
       </div>
     </section>
@@ -547,10 +566,10 @@ for (const a of AREAS) {
     <section class="section section--alt" style="padding-top:3rem;padding-bottom:3rem">
       <div class="container">
         <h2 style="font-size:1.3rem">Our other branches</h2>
-        <p>${others.map(o => `<a href="/packers-and-movers-${o.id}">Packers and movers in ${esc(BRANCH[o.id].name)}</a>`).join(" · ")}</p>
+        <p>${others.map(o => `<a href="/packers-and-movers-${o.id}">Packers and movers in ${esc(o.seoName || BRANCH[o.id].name)}</a>`).join(" · ")}</p>
       </div>
     </section>`;
-  fs.writeFileSync(`packers-and-movers-${a.id}.html`, page("branches", head({ title, desc, url, ogAlt: `Konnect Packers And Movers – packers and movers in ${N}`, ld, keywords, geo: { name: N, lat: b.lat, lng: b.lng } }), main));
+  fs.writeFileSync(`packers-and-movers-${a.id}.html`, page("branches", head({ title, desc, url, ogAlt: `Konnect Packers And Movers – packers and movers in ${N}`, ld, keywords, geo: b.lat ? { name: N, lat: b.lat, lng: b.lng } : null }), main));
   console.log("area", a.id);
 }
 
@@ -559,7 +578,7 @@ for (const a of AREAS) {
 const C = ctx.KM.config;
 const llms = `# ${C.brand}
 
-> Packers and movers company in Mumbai, Thane and Navi Mumbai with 20+ years of experience, a head office in Virar West and ${C.branches.length} branches from Virar to Dadar. Home shifting, office shifting, packing and unpacking, loading and unloading, and bike and car transportation, with door-to-door delivery all over India. Office open 24 hours, 7 days. Phone ${C.phone}, WhatsApp +${C.whatsapp}, email ${C.email}.
+> Packers and movers company in Mumbai, Thane and Navi Mumbai with 20+ years of experience, a head office in Mira Bhayandar and ${C.branches.filter(b => !b.head).length} branches from Virar to Dadar. Home shifting, office shifting, packing and unpacking, loading and unloading, and bike and car transportation, with door-to-door delivery all over India. Office open 24 hours, 7 days. Phone ${C.phone}, WhatsApp +${C.whatsapp}, email ${C.email}.
 
 ## Services
 ${SERVICES.map(s => `- [${s.name} in Mumbai](${SITE}/${s.slug}): ${s.lead}`).join("\n")}
@@ -569,7 +588,7 @@ ${SERVICES.map(s => `- [${s.name} in Mumbai](${SITE}/${s.slug}): ${s.lead}`).joi
 - [Shifting charges](${SITE}/pricing): local shifting (within about 30 km) 1 RK Rs. 4,000 – 5,000; 1 BHK Rs. 6,000 – 9,000; 2 BHK Rs. 9,000 – 18,000. Longer distances and add-ons cost extra. These are estimates; the final price is confirmed after a free site visit. Instant cost calculator on the page.
 
 ## Branches
-${AREAS.map(a => { const b = BRANCH[a.id]; return `- [Packers and movers in ${b.name}${b.head ? " (head office)" : ""}](${SITE}/packers-and-movers-${a.id}): ${b.address}. Phone ${fmtTel(b.phone)}. Serves ${a.areas.join(", ")}.`; }).join("\n")}
+${AREAS.map(a => { const b = BRANCH[a.id]; return `- [Packers and movers in ${a.seoName || b.name}${b.head ? " (head office)" : ""}](${SITE}/packers-and-movers-${a.id}): ${b.address}. Phone ${fmtTel(b.phone)}. Serves ${a.areas.join(", ")}.`; }).join("\n")}
 - [All branches with map](${SITE}/branches)
 
 ## How to get a quote

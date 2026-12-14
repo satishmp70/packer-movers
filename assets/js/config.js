@@ -9,13 +9,13 @@ KM.config = {
   brand: "Konnect Packers And Movers",
   tagline: "Moving Company in Mumbai, Thane, Navi Mumbai",
   logo: "assets/images/logo.png",
-  phone: "+91 87796 71701",
-  phoneHref: "tel:+918779671701",
+  phone: "+91 77759 99941",
+  phoneHref: "tel:+917775999941",
   whatsapp: "917775999941",
-  email: "info@konnectpackers.com",
+  email: "konnectpackersheadoffice@gmail.com",
   website: "www.konnectpackers.com",
   hours: "Office Hours: 24 Hours",
-  address: "Shop No.2, Tulsi CHS, Near Central Bank, Agashi Road, Virar West, Vasai-Virar, Maharashtra 401303",
+  address: "Shop No. 05, Puja Pushp CHS, Deepak Hospital Road, Near Orange Hospital, Near Tapovan Vidhyalay, Indralok Phase 4, Panchamratna Park, Mira Road East, Mira Bhayandar, Maharashtra 401105",
 
   /**
    * Social links. The live site has no profile URLs yet (its icons point to "#").
@@ -35,7 +35,10 @@ KM.config = {
    */
   // All WhatsApp chats and quote enquiries go to the head office number (whatsapp / leadWhatsapp below).
   branches: [
-    { id: "virar", name: "Virar", label: "Head Office", head: true,
+    { id: "mira-road", name: "Mira Bhayandar", label: "Head Office", head: true,
+      address: "Shop No. 05, Puja Pushp CHS, Deepak Hospital Road, Near Orange Hospital, Near Tapovan Vidhyalay, Indralok Phase 4, Panchamratna Park, Mira Road East, Mira Bhayandar, Maharashtra 401105",
+      phone: "7775999941", email: "konnectpackersheadoffice@gmail.com", lat: 19.3031124, lng: 72.8705676, cid: "12634539480630073785" },
+    { id: "virar", name: "Virar", label: "Branch",
       address: "Shop No.2, Tulsi CHS, Near Central Bank, Agashi Road, Virar West, Vasai-Virar, Virar, Maharashtra 401303",
       phone: "7775999943", email: "konnectpackersvirar@gmail.com", lat: 19.4508057, lng: 72.8069571, cid: "4848618120113097176" },
     { id: "nalasopara", name: "Nalasopara", label: "Branch",

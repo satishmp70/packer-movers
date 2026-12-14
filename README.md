@@ -44,7 +44,7 @@ assets/
 ```
 
 ## Customise
-- **Phone / email / address / branches:** `assets/js/config.js`. The header, footer, branch cards and 3D map update automatically. Some phone links are also written directly in the HTML (hero, CTA buttons, contact page), so search for `8779671701` when changing the main number.
+- **Phone / email / address / branches:** `assets/js/config.js`. The header, footer, branch cards and 3D map update automatically. Some phone links are also written directly in the HTML (hero, CTA buttons, contact page), so search for `7775999941` when changing the main number.
 - **Social media:** the live site has no profile links yet. Paste URLs into `social` in `config.js` and the icons appear automatically; empty ones stay hidden.
 - **WhatsApp:** every WhatsApp button and the quote form go to the head office number `7775999941` (`whatsapp` and `leadWhatsapp` in `config.js`).
 - **Quote emails:** every enquiry is emailed to the head office inbox set in `api/quote.js` (override with the `LEAD_TO` environment variable on Vercel). `GMAIL_USER` and `GMAIL_APP_PASSWORD` must be set on Vercel for emails to send.

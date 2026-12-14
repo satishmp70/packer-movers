@@ -11,7 +11,7 @@
 const nodemailer = require("nodemailer");
 
 const HEAD_OFFICE_EMAIL = "konnectpackersheadoffice@gmail.com";
-const BRANCH_NAMES = { virar: "Virar (Head Office)", nalasopara: "Nalasopara", dahisar: "Dahisar", malad: "Malad",
+const BRANCH_NAMES = { "mira-road": "Mira Bhayandar (Head Office)", virar: "Virar", nalasopara: "Nalasopara", dahisar: "Dahisar", malad: "Malad",
   goregaon: "Goregaon", andheri: "Andheri", santacruz: "Santacruz", dadar: "Dadar" };
 const FIELDS = { name: "Name", phone: "Phone", email: "Email", type: "Move type", from: "Moving from", to: "Moving to",
   date: "Moving date", size: "Property size", distance: "Distance (km)", estimate: "Estimated budget", branch: "Branch", services: "Services", message: "Message", page: "Page" };
@@ -40,7 +40,7 @@ module.exports = async (req, res) => {
   d.phone = "+91 " + mobile;
   if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) d.email = "";
 
-  const branchId = BRANCH_NAMES[body.branch] ? body.branch : "virar";
+  const branchId = BRANCH_NAMES[body.branch] ? body.branch : "mira-road";
   const to = process.env.LEAD_TO || HEAD_OFFICE_EMAIL;
   d.branch = BRANCH_NAMES[branchId];
 

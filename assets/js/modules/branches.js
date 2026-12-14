@@ -8,7 +8,7 @@
  */
 (function () {
   const c = () => KM.config;
-  const gmaps = b => `https://maps.google.com/?cid=${b.cid}`;
+  const gmaps = b => b.cid ? `https://maps.google.com/?cid=${b.cid}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c().brand + ", " + b.address)}`;
   const tel = p => `tel:+91${p.replace(/\D/g, "").slice(-10)}`;
   const fmtPhone = p => p.replace(/(\d{5})(\d{5})/, "$1 $2");
 
@@ -35,7 +35,7 @@
             <li><i class="fa-solid fa-envelope"></i><a href="mailto:${b.email || c().email}">${b.email || c().email}</a></li>
           </ul>
           <div class="branch-card__actions">
-            ${withMap ? `<button type="button" class="btn btn--dark btn--sm" data-fly="${b.id}"><i class="fa-solid fa-cube"></i> View in 3D</button>` : ""}
+            ${withMap && b.lat ? `<button type="button" class="btn btn--dark btn--sm" data-fly="${b.id}"><i class="fa-solid fa-cube"></i> View in 3D</button>` : ""}
             <a class="btn btn--outline btn--sm" href="${gmaps(b)}" target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Directions</a>
           </div>
         </article>`).join("");
@@ -46,7 +46,7 @@
   function map3d() {
     const el = document.querySelector("[data-branch-map]");
     if (!el) return;
-    const branches = c().branches;
+    const branches = c().branches.filter(b => b.lat && b.lng);   // offices without coordinates get no pin
 
     if (!window.maplibregl || !supportsWebGL()) return fallback(el);
 
@@ -111,7 +111,7 @@
       // Route line linking all branches north → south
       map.addSource("konnect-route", {
         type: "geojson",
-        data: { type: "Feature", geometry: { type: "LineString", coordinates: branches.map(b => [b.lng, b.lat]) } }
+        data: { type: "Feature", geometry: { type: "LineString", coordinates: [...branches].sort((a, b) => b.lat - a.lat).map(b => [b.lng, b.lat]) } }
       });
       map.addLayer({ id: "konnect-route-glow", type: "line", source: "konnect-route", paint: { "line-color": "#ff7a1a", "line-width": 10, "line-opacity": 0.18, "line-blur": 6 } });
       map.addLayer({ id: "konnect-route", type: "line", source: "konnect-route", paint: { "line-color": "#ff7a1a", "line-width": 2.5, "line-dasharray": [2, 1.5] } });

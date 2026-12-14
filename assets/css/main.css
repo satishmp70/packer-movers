@@ -238,6 +238,9 @@ p { color: var(--clr-text-muted); }
 .footer__bottom { border-top: 1px solid rgba(255,255,255,.08); padding-block: 1.5rem; font-size: var(--fs-xs); position: relative; }
 .footer__bottom .container { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .footer__bottom a:hover { color: var(--clr-primary); }
+.footer__bottom .container { align-items: center; }
+.footer__credit { display: inline-flex; align-items: center; gap: .5rem; }
+.footer__credit img { height: 24px; width: auto; background: #fff; padding: 4px 8px; border-radius: 6px; box-sizing: content-box; }
 .social { display: flex; gap: .6rem; }
 .social a {
   width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;

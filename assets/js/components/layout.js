@@ -124,6 +124,7 @@
         <div class="container">
           <span>&copy; ${year} ${c.brand}. All rights reserved.</span>
           <span>${c.website}</span>
+          <a class="footer__credit" href="https://thinkvistar.com/" target="_blank" rel="noopener" aria-label="Built by Thinkvistar">Built by <img src="/thinkvistar-logo.webp" alt="Thinkvistar" width="97" height="24" loading="lazy"></a>
         </div>
       </div>
     </footer>
