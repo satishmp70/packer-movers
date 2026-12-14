@@ -331,7 +331,7 @@ const faqLd = faq => ({ "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "
 const crumbsLd = list => ({ "@type": "BreadcrumbList", itemListElement: list.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) });
 const ORG = { "@id": SITE + "/#organization" };
 
-function head({ title, desc, url, ogAlt, ld, geo }) {
+function head({ title, desc, url, ogAlt, ld, geo, keywords }) {
   return `<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -339,7 +339,8 @@ function head({ title, desc, url, ogAlt, ld, geo }) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+${keywords ? `  <meta name="keywords" content="${esc(keywords)}">
+` : ""}  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="Konnect Packers And Movers">
   <link rel="canonical" href="${SITE}${url}">
   <link rel="alternate" hreflang="en-IN" href="${SITE}${url}">
@@ -394,6 +395,15 @@ const faqSection = (title, faq, tel, label) => `
 
 const page = (dataPage, headHtml, mainHtml) =>
   headHtml + bodyPre.replace(/<body data-page="[^"]*">/, `<body data-page="${dataPage}">`) + `  <main id="main">${mainHtml}\n  </main>` + bodyPost;
+
+const SVC_KEYWORDS = {
+  "home": "home shifting services Mumbai, house shifting Mumbai, household relocation Mumbai, home shifting Thane, home shifting Navi Mumbai, local house shifting, packers and movers for home shifting",
+  "packing": "packing and unpacking services Mumbai, packing services Mumbai, packers Mumbai, fragile item packing, furniture packing Mumbai",
+  "loading": "loading and unloading services Mumbai, labour for shifting Mumbai, loaders Mumbai, loading unloading charges Mumbai",
+  "office": "office shifting Mumbai, office relocation Mumbai, commercial relocation Mumbai, corporate shifting Mumbai, office movers Mumbai",
+  "bike": "bike transport Mumbai, bike shifting Mumbai, two wheeler transport Mumbai, bike transportation services, bike parcel Mumbai to other city",
+  "car": "car transport Mumbai, car shifting Mumbai, car carrier Mumbai, car transportation services, car relocation from Mumbai"
+};
 
 /* ------------------------------------------------------------ BUILD SERVICES */
 const svcLink = s => `/${s.slug}`;
@@ -451,7 +461,7 @@ for (const s of SERVICES) {
         <p>${others.map(o => `<a href="${svcLink(o)}">${esc(o.name)} in Mumbai</a>`).join(" · ")} · <a href="/services">All services</a></p>
       </div>
     </section>`;
-  fs.writeFileSync(`${s.slug}.html`, page("services", head({ title: s.title, desc: s.desc, url, ogAlt: `Konnect Packers And Movers – ${s.name.toLowerCase()} in Mumbai`, ld, geo: { name: "Mumbai", lat: 19.4508057, lng: 72.8069571 } }), main));
+  fs.writeFileSync(`${s.slug}.html`, page("services", head({ title: s.title, desc: s.desc, url, ogAlt: `Konnect Packers And Movers – ${s.name.toLowerCase()} in Mumbai`, ld, keywords: SVC_KEYWORDS[s.id], geo: { name: "Mumbai", lat: 19.4508057, lng: 72.8069571 } }), main));
   console.log("service", s.slug);
 }
 
@@ -483,6 +493,8 @@ for (const a of AREAS) {
     faqLd(faq)
   ];
   const others = AREAS.filter(o => o !== a);
+  const keywords = [`packers and movers ${N}`, `movers and packers ${N}`, `packers and movers in ${N} ${a.side}`, `home shifting ${N}`, `house shifting ${N}`, `office shifting ${N}`,
+    `bike transport ${N}`, `car transport ${N}`, `packers and movers near me ${N}`, ...a.areas.slice(1, 6).map(n => `packers and movers ${n}`), `Konnect Packers And Movers ${N}`].join(", ");
   const main = hero("fa-location-dot", `${isHead ? "Head Office" : "Branch"} · ${N}`, ["Packers and Movers", `in ${N}`],
     `Home and office shifting in ${N} and nearby areas by a local Konnect team, backed by 20+ years of experience. Open 24 hours.`,
     [["Home", "/"], ["Branches", "/branches"], [N]]) + `
@@ -538,6 +550,38 @@ for (const a of AREAS) {
         <p>${others.map(o => `<a href="/packers-and-movers-${o.id}">Packers and movers in ${esc(BRANCH[o.id].name)}</a>`).join(" · ")}</p>
       </div>
     </section>`;
-  fs.writeFileSync(`packers-and-movers-${a.id}.html`, page("branches", head({ title, desc, url, ogAlt: `Konnect Packers And Movers – packers and movers in ${N}`, ld, geo: { name: N, lat: b.lat, lng: b.lng } }), main));
+  fs.writeFileSync(`packers-and-movers-${a.id}.html`, page("branches", head({ title, desc, url, ogAlt: `Konnect Packers And Movers – packers and movers in ${N}`, ld, keywords, geo: { name: N, lat: b.lat, lng: b.lng } }), main));
   console.log("area", a.id);
 }
+
+/* ------------------------------------------------------------------ llms.txt */
+// Plain-text summary for AI assistants (ChatGPT, Perplexity, Gemini, Claude), built from the same data as the pages.
+const C = ctx.KM.config;
+const llms = `# ${C.brand}
+
+> Packers and movers company in Mumbai, Thane and Navi Mumbai with 20+ years of experience, a head office in Virar West and ${C.branches.length} branches from Virar to Dadar. Home shifting, office shifting, packing and unpacking, loading and unloading, and bike and car transportation, with door-to-door delivery all over India. Office open 24 hours, 7 days. Phone ${C.phone}, WhatsApp +${C.whatsapp}, email ${C.email}.
+
+## Services
+${SERVICES.map(s => `- [${s.name} in Mumbai](${SITE}/${s.slug}): ${s.lead}`).join("\n")}
+- [All services](${SITE}/services)
+
+## Prices
+- [Shifting charges](${SITE}/pricing): local shifting (within about 30 km) 1 RK Rs. 4,000 – 5,000; 1 BHK Rs. 6,000 – 9,000; 2 BHK Rs. 9,000 – 18,000. Longer distances and add-ons cost extra. These are estimates; the final price is confirmed after a free site visit. Instant cost calculator on the page.
+
+## Branches
+${AREAS.map(a => { const b = BRANCH[a.id]; return `- [Packers and movers in ${b.name}${b.head ? " (head office)" : ""}](${SITE}/packers-and-movers-${a.id}): ${b.address}. Phone ${fmtTel(b.phone)}. Serves ${a.areas.join(", ")}.`; }).join("\n")}
+- [All branches with map](${SITE}/branches)
+
+## How to get a quote
+- Call ${C.phone} (24 hours) or WhatsApp +${C.whatsapp}.
+- Fill the [free quote form](${SITE}/contact#quote); the head office calls back and arranges a free site visit.
+
+## Common questions
+${[...SERVICES.flatMap(s => s.faq.slice(0, 2)), ...AREAS.flatMap(a => a.faq.slice(0, 1))].map(([q, a]) => `### ${q}\n${a}`).join("\n\n")}
+
+## Company
+- [About us](${SITE}/about)
+- [Contact and free quote](${SITE}/contact)
+`;
+fs.writeFileSync("llms.txt", llms);
+console.log("llms.txt");

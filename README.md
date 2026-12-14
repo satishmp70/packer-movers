@@ -46,9 +46,9 @@ assets/
 ## Customise
 - **Phone / email / address / branches:** `assets/js/config.js`. The header, footer, branch cards and 3D map update automatically. Some phone links are also written directly in the HTML (hero, CTA buttons, contact page), so search for `8779671701` when changing the main number.
 - **Social media:** the live site has no profile links yet. Paste URLs into `social` in `config.js` and the icons appear automatically; empty ones stay hidden.
-- **WhatsApp:** set to the main number `8779671701`. Change `whatsapp` in `config.js` if it differs.
+- **WhatsApp:** every WhatsApp button and the quote form go to the head office number `7775999941` (`whatsapp` and `leadWhatsapp` in `config.js`).
+- **Quote emails:** every enquiry is emailed to the head office inbox set in `api/quote.js` (override with the `LEAD_TO` environment variable on Vercel). `GMAIL_USER` and `GMAIL_APP_PASSWORD` must be set on Vercel for emails to send.
 - **Branch map pins:** latitude/longitude come from the Google Maps pins on the live contact page. The **Dadar** pin is approximate (the live site's embed for Dadar was zoomed out), but its *Directions* link still opens the exact Google listing.
-- **Receive form leads:** set `formEndpoint` in `config.js` (e.g. a Formspree URL). Until then the form runs in demo mode.
 
 ## SEO notes
 - Header, footer and branch lists are **pre-rendered into every page** so search engines see them without JavaScript. After editing `assets/js/config.js` or `assets/js/components/layout.js`, run: `node tools/prerender.js .`

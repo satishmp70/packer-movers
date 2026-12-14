@@ -1,16 +1,16 @@
 /**
- * POST /api/quote: receives the quote form and emails the lead to the chosen
- * branch. Branch inboxes and Gmail credentials live ONLY in Vercel environment
- * variables, so no email address is sent to the browser or kept in the repo.
+ * POST /api/quote: receives the quote form and emails every lead to the head
+ * office inbox, whichever branch the customer picked (the branch is shown in
+ * the email). Gmail credentials live ONLY in Vercel environment variables.
  *
  * Vercel → Project → Settings → Environment Variables:
  *   GMAIL_USER          Gmail account that sends the leads
  *   GMAIL_APP_PASSWORD  16-character App Password of that account
- *   LEAD_EMAILS         JSON: {"virar":"…@gmail.com","andheri":"…", …}
- *   LEAD_CC             (optional) inbox that gets a copy of every lead
+ *   LEAD_TO             (optional) overrides the head office inbox below
  */
 const nodemailer = require("nodemailer");
 
+const HEAD_OFFICE_EMAIL = "konnectpackersheadoffice@gmail.com";
 const BRANCH_NAMES = { virar: "Virar (Head Office)", nalasopara: "Nalasopara", dahisar: "Dahisar", malad: "Malad",
   goregaon: "Goregaon", andheri: "Andheri", santacruz: "Santacruz", dadar: "Dadar" };
 const FIELDS = { name: "Name", phone: "Phone", email: "Email", type: "Move type", from: "Moving from", to: "Moving to",
@@ -40,15 +40,12 @@ module.exports = async (req, res) => {
   d.phone = "+91 " + mobile;
   if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) d.email = "";
 
-  let inboxes = {};
-  try { inboxes = JSON.parse(process.env.LEAD_EMAILS || "{}"); } catch { /* bad JSON: fall back below */ }
   const branchId = BRANCH_NAMES[body.branch] ? body.branch : "virar";
-  const to = inboxes[branchId] || inboxes.virar || process.env.LEAD_CC || process.env.GMAIL_USER;
-  const cc = process.env.LEAD_CC && process.env.LEAD_CC !== to ? process.env.LEAD_CC : undefined;
+  const to = process.env.LEAD_TO || HEAD_OFFICE_EMAIL;
   d.branch = BRANCH_NAMES[branchId];
 
-  if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD || !to) {
-    console.error("quote: missing GMAIL_USER / GMAIL_APP_PASSWORD / LEAD_EMAILS");
+  if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) {
+    console.error("quote: missing GMAIL_USER / GMAIL_APP_PASSWORD");
     return res.status(500).json({ ok: false, error: "Form is not configured." });
   }
 
@@ -60,7 +57,7 @@ module.exports = async (req, res) => {
     const mail = nodemailer.createTransport({ service: "gmail", auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD } });
     await mail.sendMail({
       from: { name: "Konnect Website", address: process.env.GMAIL_USER },
-      to, cc,
+      to,
       replyTo: d.email || undefined,
       subject: `New ${d.type || ""} shifting enquiry – ${d.branch} – ${d.name}`.replace(/\s+/g, " "),
       text,

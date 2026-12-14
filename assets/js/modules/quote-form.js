@@ -72,7 +72,7 @@
       console.info("[Konnect] Quote request (demo mode):", data);
       return new Promise(r => setTimeout(r, 900));
     }
-    data.page = location.href;                      // branch id is sent as-is; the server maps it to an inbox
+    data.page = location.href;                      // branch id is sent so the head office knows the nearest branch
     const res = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -89,12 +89,8 @@
     return KM.estimate ? KM.estimate(fd.get("size"), Number(fd.get("distance")) || 15, addons) : null;
   }
 
-  // Enquiry goes to the chosen branch's WhatsApp; no WhatsApp set / unknown branch → head office (leadWhatsapp)
-  function waNumber(branchId) {
-    const b = (KM.config.branches || []).find(x => x.id === branchId);
-    const num = (b?.whatsapp || "").replace(/\D/g, "").slice(-10);
-    return num.length === 10 ? "91" + num : (KM.config.leadWhatsapp || KM.config.whatsapp);
-  }
+  // Every enquiry goes to the head office WhatsApp, whichever branch is chosen
+  const waNumber = () => KM.config.leadWhatsapp || KM.config.whatsapp;
 
   function waLink(d) {
     const lines = [
@@ -106,7 +102,7 @@
       d.estimate && `Estimated budget: ${d.estimate} (final after site visit)`,
       d.message && `Message: ${d.message}`
     ].filter(Boolean);
-    return `https://wa.me/${waNumber(d.branch)}?text=${encodeURIComponent(lines.join("\n"))}`;
+    return `https://wa.me/${waNumber()}?text=${encodeURIComponent(lines.join("\n"))}`;
   }
 
   function multiStep(form) {
@@ -148,7 +144,7 @@
     form.addEventListener("change", showEstimate);
     form.addEventListener("focusout", e => { if (e.target.matches("[data-validate]") && e.target.value) validateField(e.target); });
 
-    // Enquiry goes to the chosen branch on WhatsApp AND by email (api/quote.js).
+    // Enquiry goes to the head office on WhatsApp AND by email (api/quote.js).
     form.addEventListener("submit", e => {
       e.preventDefault();
       if (!validateScope(steps[current])) return;
