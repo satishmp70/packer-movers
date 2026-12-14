@@ -91,7 +91,7 @@
       <div class="container footer__top">
         <div class="footer__about">
           <span class="footer__logo">${logo}</span>
-          <p>Konnect Packers And Movers: reliable, affordable packing and moving in Mumbai, Thane and Navi Mumbai, with door-to-door delivery all over India.</p>
+          <p>Konnect Packers And Movers: safe, on-time and affordable shifting in Mumbai, Thane and Navi Mumbai, delivered door to door all over India.</p>
           ${social ? `<div class="social">${social}</div>` : ""}
         </div>
         <div>
