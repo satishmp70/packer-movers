@@ -60,7 +60,7 @@
 .nav__list { display: flex; gap: .35rem; }
 .nav__link {
   position: relative; display: block;
-  padding: .55rem .95rem; border-radius: var(--radius-full);
+  padding: .55rem .8rem; border-radius: var(--radius-full); white-space: nowrap;
   font-weight: 600; font-size: var(--fs-sm); color: var(--clr-secondary);
   transition: color var(--t-fast), background var(--t-fast);
 }

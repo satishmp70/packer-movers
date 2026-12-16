@@ -56,4 +56,5 @@ assets/
 - Area landing pages (`packers-and-movers-<branch>.html`) and service pages (`home-shifting-mumbai`, `packing-and-unpacking-mumbai`, `office-shifting-mumbai`, `bike-transportation-mumbai`, `car-transportation-mumbai`) are **generated**. Edit their content in the `AREAS` / `SERVICES` data in `tools/build-seo-pages.js`, not in the HTML, then run:
   `node tools/build-seo-pages.js . && node tools/prerender.js .`
 - Each area page has its own intro, local notes and FAQs, so it is not a near-duplicate of the others. Keep it that way when adding a branch, and only state facts the business can confirm.
-- Add new pages to `sitemap.xml`.
+- "Mumbai to <city>" pages and the all-India page are generated too. The list of routes is `routes` in `assets/js/config.js` and the content is in `tools/routes-data.js`. The prices on them come from the formula in `assets/js/modules/calculator.js`, so **re-run the build after changing rates**. The route links on the home, services and pricing pages are written in the HTML by hand.
+- Route pages are added to `sitemap.xml` by the build. Add any other new page by hand.

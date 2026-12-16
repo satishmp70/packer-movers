@@ -1,11 +1,13 @@
 /**
- * Builds the 8 area landing pages (packers-and-movers-<area>.html) and the
- * 5 dedicated service pages from the data below, reusing the site's shared
+ * Builds the area landing pages (packers-and-movers-<area>.html), the service
+ * pages, the all-India page and the "Mumbai to <city>" route pages, plus
+ * llms.txt and the route entries in sitemap.xml. Area and service content is
+ * below; route content is in tools/routes-data.js. Reuses the site's shared
  * shell (head assets, header, footer, scripts) from an existing page.
  *
  *   node tools/build-seo-pages.js .   then   node tools/prerender.js .
  *
- * Edit the AREAS / SERVICES data here, not the generated HTML.
+ * Edit the AREAS / SERVICES data here (routes: tools/routes-data.js), not the generated HTML.
  * Only state facts the business has confirmed: no invented reviews, counts or prices.
  */
 const fs = require("fs"), path = require("path"), vm = require("vm");
@@ -16,6 +18,14 @@ const MAIN_TEL = "7775999941";
 // Branch details come from config.js so there is one source of truth.
 const ctx = { window: {} }; ctx.window = ctx; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync("assets/js/config.js", "utf8"), ctx);
+// The route price tables use the same formula as the on-page calculator.
+vm.runInContext(fs.readFileSync("assets/js/modules/calculator.js", "utf8"), ctx);
+const ROUTE_DATA = Object.fromEntries(require("./routes-data.js").map(r => [r.id, r]));
+const ROUTES = ctx.KM.config.routes.map(([id, name]) => {
+  if (!ROUTE_DATA[id]) throw new Error("No content in tools/routes-data.js for route: " + id);
+  return { ...ROUTE_DATA[id], name, url: "/packers-and-movers-mumbai-to-" + id };
+});
+const ALL_INDIA = "/packers-and-movers-mumbai-to-all-over-india";
 const BRANCH = Object.fromEntries(ctx.KM.config.branches.map(b => [b.id, b]));
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -410,6 +420,15 @@ const faqSection = (title, faq, tel, label) => `
       </div>
     </section>`;
 
+const routeLinks = (list = ROUTES.slice(0, ctx.KM.config.footerRoutes)) => list.map(r => `<a href="${r.url}">Mumbai to ${esc(r.name)}</a>`).join(" · ");
+const routesSection = intro => `
+    <section class="section section--alt" style="padding-top:3rem;padding-bottom:3rem">
+      <div class="container">
+        <h2 style="font-size:1.3rem">From Mumbai to all over India</h2>
+        <p>${intro} ${routeLinks()} · <a href="${ALL_INDIA}">all other cities</a></p>
+      </div>
+    </section>`;
+
 const page = (dataPage, headHtml, mainHtml) =>
   headHtml + bodyPre.replace(/<body data-page="[^"]*">/, `<body data-page="${dataPage}">`) + `  <main id="main">${mainHtml}\n  </main>` + bodyPost;
 
@@ -472,12 +491,12 @@ for (const s of SERVICES) {
     </section>
 ` + faqSection(`${esc(s.name)}: <span class="text-gradient">Common Questions</span>`, s.faq, MAIN_TEL, "Call 77759 99941") + `
 
-    <section class="section section--alt" style="padding-top:3rem;padding-bottom:3rem">
+    <section class="section" style="padding-top:3rem;padding-bottom:3rem">
       <div class="container">
         <h2 style="font-size:1.3rem">Other services</h2>
         <p>${others.map(o => `<a href="${svcLink(o)}">${esc(o.name)} in Mumbai</a>`).join(" · ")} · <a href="/services">All services</a></p>
       </div>
-    </section>`;
+    </section>` + routesSection(`${esc(s.name)} is also available on intercity moves, door to door:`);
   fs.writeFileSync(`${s.slug}.html`, page("services", head({ title: s.title, desc: s.desc, url, ogAlt: `Konnect Packers And Movers – ${s.name.toLowerCase()} in Mumbai`, ld, keywords: SVC_KEYWORDS[s.id], geo: { name: "Mumbai", lat: 19.3031124, lng: 72.8705676 } }), main));
   console.log("service", s.slug);
 }
@@ -563,14 +582,213 @@ for (const a of AREAS) {
     </section>
 ` + faqSection(`Shifting in ${esc(N)}: <span class="text-gradient">Common Questions</span>`, faq, tel, `Call ${N} ${isHead ? "head office" : "branch"}`) + `
 
-    <section class="section section--alt" style="padding-top:3rem;padding-bottom:3rem">
+    <section class="section" style="padding-top:3rem;padding-bottom:3rem">
       <div class="container">
         <h2 style="font-size:1.3rem">Our other branches</h2>
         <p>${others.map(o => `<a href="/packers-and-movers-${o.id}">Packers and movers in ${esc(o.seoName || BRANCH[o.id].name)}</a>`).join(" · ")}</p>
       </div>
-    </section>`;
+    </section>` + routesSection(`Our ${esc(N)} team also books moves to other cities:`);
   fs.writeFileSync(`packers-and-movers-${a.id}.html`, page("branches", head({ title, desc, url, ogAlt: `Konnect Packers And Movers – packers and movers in ${N}`, ld, keywords, geo: b.lat ? { name: N, lat: b.lat, lng: b.lng } : null }), main));
   console.log("area", a.id);
+}
+
+/* -------------------------------------------------------------- BUILD ROUTES */
+const est = (size, km) => ctx.KM.estimate(size, km, []).text;
+const addon = (key, km) => { const [, lo] = ctx.KM.estimate("1rk", km, [key]).rows.at(-1); return "₹" + (Math.round(lo / 100) * 100).toLocaleString("en-IN"); };
+const kmTxt = km => km.toLocaleString("en-IN") + " km";
+const ctaSection = (title, text, href) => `
+    <section class="section">
+      <div class="container">
+        <div class="cta" data-reveal="zoom">
+          <div>
+            <h2>${esc(title)}</h2>
+            <p>${esc(text)}</p>
+            <div class="cta__actions">
+              <a href="${href}" class="btn btn--dark">Get a free quote <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="tel:+91${MAIN_TEL}" class="btn btn--ghost-light"><i class="fa-solid fa-phone"></i> 77759 99941</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>`;
+const MUMBAI_GEO = { name: "Mumbai", lat: 19.3031124, lng: 72.8705676 };
+const ESTIMATE_NOTE = `Estimates from our <a href="/pricing#calculator">cost calculator</a>, before GST, transit insurance and unpacking. The final price is confirmed after a free site visit.`;
+
+for (const r of ROUTES) {
+  const N = r.name, url = r.url, quote = `/contact?from=Mumbai&to=${encodeURIComponent(N)}&distance=${r.km}#quote`;
+  let title = `Packers and Movers Mumbai to ${N} – Charges | Konnect`;
+  if (title.length > 60) title = `Packers and Movers Mumbai to ${N} | Konnect`;
+  const extra = r.alt.length ? ` (${r.alt.slice(0, 2).join(", ")})` : "";
+  let desc = `Mumbai to ${N}${extra} packers and movers: door-to-door home, office, bike & car shifting. Approx. ${kmTxt(r.km)}. See charges. Call 77759 99941.`;
+  if (desc.length > 160) desc = desc.replace(" See charges.", "");
+  if (desc.length > 160) desc = desc.replace(extra, "");
+  const faq = [
+    [`How much do packers and movers charge from Mumbai to ${N}?`, `As a guide, 1 RK is ${est("1rk", r.km)}, 1 BHK ${est("1bhk", r.km)} and 2 BHK ${est("2bhk", r.km)} for about ${kmTxt(r.km)}, before GST and transit insurance. The final price depends on the goods, floors, lift access and services, and is confirmed after a free site visit.`],
+    ...r.faq,
+    ...(r.other ? [["What vehicle papers do I need when moving to another state?", `Keep the RC, insurance and PUC ready for transport. If the vehicle will stay outside Maharashtra for more than 12 months, it normally has to be re-registered, which starts with an NOC from your current RTO. Vehicles with a BH-series number are treated differently, so check with the RTO.`]] : []),
+    [`Does Konnect have an office in ${N}?`, `No. Our head office and branches are in the Mumbai region, where your move is booked and packed. Goods are delivered to your door in ${N}, and the same consultant in Mumbai stays your contact until delivery.`]
+  ];
+  const ld = [
+    { "@type": "Service", "@id": `${SITE}${url}#service`, name: `Packers and Movers from Mumbai to ${N}`, serviceType: "Intercity moving service", description: desc, provider: ORG,
+      areaServed: [{ "@type": "City", name: "Mumbai" }, { "@type": r.id === "goa" ? "State" : "City", name: N }], url: SITE + url },
+    { "@type": "WebPage", "@id": `${SITE}${url}#webpage`, url: SITE + url, name: title, description: desc, inLanguage: "en-IN", isPartOf: { "@id": SITE + "/#website" }, about: { "@id": `${SITE}${url}#service` } },
+    crumbsLd([["Home", "/"], ["Mumbai to All India", ALL_INDIA], [`Mumbai to ${N}`, url]]),
+    faqLd(faq)
+  ];
+  const keywords = [N, ...r.alt].flatMap(n => [`packers and movers Mumbai to ${n}`, `movers and packers Mumbai to ${n}`]).concat(
+    [`Mumbai to ${N} home shifting`, `Mumbai to ${N} shifting charges`, `Mumbai to ${N} bike transport`, `Mumbai to ${N} car transport`]).join(", ");
+  const main = hero("fa-route", `Mumbai to ${N} · ${r.state}`, ["Packers and Movers", `Mumbai to ${N}`],
+    `Door-to-door home, office, bike and car shifting from Mumbai, Thane and Navi Mumbai to ${N}, with 20+ years of experience behind it.`,
+    [["Home", "/"], ["Mumbai to All India", ALL_INDIA], [`Mumbai to ${N}`]]) + `
+
+    <section class="section">
+      <div class="container split" style="align-items:start">
+        <div>
+          <span class="eyebrow"><i class="fa-solid fa-truck-fast"></i> Door to door</span>
+          <h2>Shifting From <span class="text-gradient">Mumbai to ${esc(N)}</span></h2>
+          ${r.intro.map(p => `<p>${esc(p)}</p>`).join("\n          ")}
+          <h3>Where we deliver in and around ${esc(N)}</h3>
+          ${check(r.areas)}
+        </div>
+        <div>
+          <h2 style="font-size:1.4rem">Mumbai to ${esc(N)} shifting charges</h2>
+          <div class="rate-table"><table>
+            <thead><tr><th scope="col">What you move</th><th scope="col">Estimate</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1 RK</th><td>${est("1rk", r.km)}</td></tr>
+              <tr><th scope="row">1 BHK</th><td>${est("1bhk", r.km)}</td></tr>
+              <tr><th scope="row">2 BHK</th><td>${est("2bhk", r.km)}</td></tr>
+              <tr><th scope="row">Bike, added to a home move</th><td>${addon("bike", r.km)}</td></tr>
+              <tr><th scope="row">Car, added to a home move</th><td>${addon("car", r.km)}</td></tr>
+              <tr><th scope="row">Road distance</th><td>About ${kmTxt(r.km)}</td></tr>
+              <tr><th scope="row">Usual route</th><td>${esc(r.via)}</td></tr>
+            </tbody>
+          </table></div>
+          <p class="rate-note">${ESTIMATE_NOTE}</p>
+          <p><a href="${esc(quote)}" class="btn btn--primary">Get my Mumbai to ${esc(N)} quote <i class="fa-solid fa-arrow-right"></i></a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <span class="eyebrow"><i class="fa-solid fa-clipboard-check"></i> Plan ahead</span>
+          <h2>Moving to ${esc(N)}: <span class="text-gradient">What to Know</span></h2>
+        </div>
+        <div class="grid grid--${r.notes.length}">${r.notes.map(([t, d]) => `<article class="service-card" data-reveal="up"><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join("")}</div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:3rem;padding-bottom:3rem">
+      <div class="container">
+        <h2 style="font-size:1.3rem">Services on the Mumbai to ${esc(N)} route</h2>
+        <p>${SERVICES.map(s => `<a href="${svcLink(s)}">${esc(s.name)}</a>`).join(" · ")}</p>
+        <h2 style="font-size:1.3rem">Book from your nearest Mumbai office</h2>
+        <p>${AREAS.map(a => `<a href="/packers-and-movers-${a.id}">${esc(a.seoName || BRANCH[a.id].name)}</a>`).join(" · ")}</p>
+      </div>
+    </section>
+` + faqSection(`Mumbai to ${esc(N)}: <span class="text-gradient">Common Questions</span>`, faq, MAIN_TEL, "Call 77759 99941")
+    + ctaSection(`Moving From Mumbai to ${N}?`, "Tell us what is moving and when. We will arrange a free site visit and give you a clear quote.", esc(quote)) + `
+
+    <section class="section section--alt" style="padding-top:3rem;padding-bottom:3rem">
+      <div class="container">
+        <h2 style="font-size:1.3rem">Other routes from Mumbai</h2>
+        <p>${routeLinks(ROUTES.filter(o => o !== r))} · <a href="${ALL_INDIA}">all over India</a></p>
+      </div>
+    </section>`;
+  fs.writeFileSync(url.slice(1) + ".html", page("all-india", head({ title, desc, url, ogAlt: `Konnect Packers And Movers – Mumbai to ${N} shifting`, ld, keywords, geo: MUMBAI_GEO }), main));
+  if (title.length > 60 || desc.length > 160) console.warn("  long title/description:", r.id, title.length, desc.length);
+  console.log("route", r.id);
+}
+
+/* ------------------------------------------------------------ ALL-INDIA PAGE */
+{
+  const url = ALL_INDIA;
+  const title = "Packers and Movers Mumbai to All Over India | Konnect";
+  const desc = "Packers and movers from Mumbai to all over India: door-to-door home, office, bike & car shifting to every state. See route charges. Call 77759 99941.";
+  const STATES = require("./routes-data.js").STATES, byName = Object.fromEntries(ROUTES.map(r => [r.name, r]));
+  const cityCount = new Set(Object.values(STATES).flatMap(s => s.split(", "))).size;
+  for (const r of ROUTES) if (!Object.values(STATES).some(s => s.split(", ").includes(r.name))) throw new Error("Route city missing from STATES: " + r.name);
+  const STEPS = [
+    ["Share the route", "Tell us your Mumbai address, the delivery city and pin code, the floors at both ends and your date."],
+    ["Free site visit", "We check the quantity of goods and confirm the price and the delivery window for your route."],
+    ["Pack and load", "Our team brings the material, packs room by room and gives every carton a label."],
+    ["Door delivery", "Goods are unloaded at your new address and checked with you against the packing list."]
+  ];
+  const faq = [
+    ["Do you move from Mumbai to every state in India?", "Yes. We collect from anywhere in Mumbai, Thane and Navi Mumbai and deliver door to door all over India. For hill areas, islands and remote towns, share the pin code first so we can confirm the vehicle and the route."],
+    ["How much does it cost to shift from Mumbai to another city?", "Cross-city transport typically costs Rs. 10,000 – Rs. 30,000, plus loading and unloading, depending on the volume of goods. The table on this page has an estimate for each main route, and the final price is confirmed after a free site visit."],
+    ["How many days does an intercity move take?", "It depends on the distance, the season, city truck timings and the size of the load. We give you a delivery window for your route with the quote, before you book."],
+    ["Do used household goods need an e-way bill?", "Used personal and household goods are generally exempt from the GST e-way bill. Office stock and other commercial goods are not, and need an invoice or challan. Keep a copy of the packing list and an ID proof with you in both cases."],
+    ["Can I send my car or bike along with my household goods?", "Yes. Both can be booked on the same move. Cars travel on dedicated vehicle carriers, and bikes are wrapped and secured for the journey."],
+    ["What should I not put in the truck?", "Gas cylinders, petrol, paint, fireworks and other inflammable items must not be loaded. Keep jewellery, cash, medicines, laptops and original documents with you."]
+  ];
+  const ld = [
+    { "@type": "Service", "@id": `${SITE}${url}#service`, name: "Packers and Movers from Mumbai to All Over India", serviceType: "Intercity moving service", description: desc, provider: ORG, areaServed: { "@type": "Country", name: "India" }, url: SITE + url },
+    { "@type": "CollectionPage", "@id": `${SITE}${url}#webpage`, url: SITE + url, name: title, description: desc, inLanguage: "en-IN", isPartOf: { "@id": SITE + "/#website" }, about: { "@id": `${SITE}${url}#service` },
+      mainEntity: { "@type": "ItemList", itemListElement: ROUTES.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: `Packers and Movers Mumbai to ${r.name}`, url: SITE + r.url })) } },
+    crumbsLd([["Home", "/"], ["Mumbai to All India", url]]),
+    faqLd(faq)
+  ];
+  const keywords = "packers and movers Mumbai to all over India, packers and movers Mumbai to all India, domestic packers and movers Mumbai, intercity packers and movers Mumbai, interstate shifting from Mumbai, long distance movers Mumbai, all India packers and movers, " + ROUTES.slice(0, 8).map(r => `packers and movers Mumbai to ${r.name}`).join(", ");
+  const main = hero("fa-route", "All India Shifting", ["Packers and Movers", "Mumbai to All Over India"],
+    "We pack at your home in Mumbai, Thane or Navi Mumbai and deliver to your door in any state. Homes, offices, bikes and cars.",
+    [["Home", "/"], ["Mumbai to All India"]]) + `
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <span class="eyebrow"><i class="fa-solid fa-indian-rupee-sign"></i> Routes and charges</span>
+          <h2>Mumbai to Major Cities: <span class="text-gradient">Distance and Cost</span></h2>
+          <p>Choose your city for the local details, or call us if it is not in the list. We deliver all over India.</p>
+        </div>
+        <div class="rate-table rate-table--wide" tabindex="0" role="region" aria-label="Distance and cost by route"><table>
+          <thead><tr><th scope="col">Route</th><th scope="col">Distance</th><th scope="col">1 RK</th><th scope="col">1 BHK</th><th scope="col">2 BHK</th></tr></thead>
+          <tbody>
+            ${ROUTES.map(r => `<tr><th scope="row"><a href="${r.url}">Mumbai to ${esc(r.name)}</a></th><td>${kmTxt(r.km)}</td><td>${est("1rk", r.km)}</td><td>${est("1bhk", r.km)}</td><td>${est("2bhk", r.km)}</td></tr>`).join("\n            ")}
+          </tbody>
+        </table></div>
+        <p class="rate-note">Distances are approximate. ${ESTIMATE_NOTE}</p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <span class="eyebrow"><i class="fa-solid fa-map-location-dot"></i> Coverage</span>
+          <h2>Cities We Deliver To, <span class="text-gradient">State by State</span></h2>
+          <p>Moving to a city, town or village that is not listed? Call <a href="tel:+91${MAIN_TEL}">77759 99941</a> with the pin code. We deliver all over India.</p>
+        </div>
+        <div class="grid grid--3">${Object.entries(STATES).map(([t, d]) => `<article class="service-card"><h3>${esc(t)}</h3><p>${d.split(", ").map(c => byName[c] ? `<a href="${byName[c].url}"><strong>${esc(c)}</strong></a>` : esc(c)).join(", ")}</p></article>`).join("")}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <span class="eyebrow"><i class="fa-solid fa-list-ol"></i> How it works</span>
+          <h2>How an Intercity Move <span class="text-gradient">Works</span></h2>
+        </div>
+        <div class="grid grid--4">${STEPS.map(([t, d], i) => `<article class="service-card" data-reveal="up"><div class="service-card__icon"><span>${i + 1}</span></div><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join("")}</div>
+        <p style="margin-top:2rem">Services on every route: ${SERVICES.map(s => `<a href="${svcLink(s)}">${esc(s.name)}</a>`).join(" · ")}</p>
+        <p>Pickup offices: ${AREAS.map(a => `<a href="/packers-and-movers-${a.id}">${esc(a.seoName || BRANCH[a.id].name)}</a>`).join(" · ")}</p>
+      </div>
+    </section>
+` + faqSection(`Intercity Shifting: <span class="text-gradient">Common Questions</span>`, faq, MAIN_TEL, "Call 77759 99941")
+    + ctaSection("Leaving Mumbai? Get Your Free Quote", "Tell us the city and the date. Our office is open 24 hours, 7 days a week.", "/contact?from=Mumbai#quote");
+  fs.writeFileSync(url.slice(1) + ".html", page("all-india", head({ title, desc, url, ogAlt: "Konnect Packers And Movers – Mumbai to all over India", ld, keywords, geo: MUMBAI_GEO }), main));
+  console.log("all-india", cityCount, "cities");
+}
+
+/* --------------------------------------------------------------- sitemap.xml */
+// Adds any route page that is missing; existing entries (and their lastmod) are left alone.
+{
+  let map = fs.readFileSync("sitemap.xml", "utf8");
+  const today = new Date().toISOString().slice(0, 10);
+  for (const u of [ALL_INDIA, ...ROUTES.map(r => r.url)])
+    if (!map.includes(`<loc>${SITE}${u}</loc>`)) map = map.replace("</urlset>", `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>\n</urlset>`);
+  fs.writeFileSync("sitemap.xml", map);
 }
 
 /* ------------------------------------------------------------------ llms.txt */
@@ -578,11 +796,15 @@ for (const a of AREAS) {
 const C = ctx.KM.config;
 const llms = `# ${C.brand}
 
-> Packers and movers company in Mumbai, Thane and Navi Mumbai with 20+ years of experience, a head office in Mira Bhayandar and ${C.branches.filter(b => !b.head).length} branches from Virar to Dadar. Home shifting, office shifting, packing and unpacking, loading and unloading, and bike and car transportation, with door-to-door delivery all over India. Office open 24 hours, 7 days. Phone ${C.phone}, WhatsApp +${C.whatsapp}, email ${C.email}.
+> Packers and movers from Mumbai, Thane and Navi Mumbai to all over India, with 20+ years of experience, a head office in Mira Bhayandar and ${C.branches.filter(b => !b.head).length} branches from Virar to Dadar. Home shifting, office shifting, packing and unpacking, loading and unloading, and bike and car transportation, with door-to-door delivery all over India. Office open 24 hours, 7 days. Phone ${C.phone}, WhatsApp +${C.whatsapp}, email ${C.email}.
 
 ## Services
 ${SERVICES.map(s => `- [${s.name} in Mumbai](${SITE}/${s.slug}): ${s.lead}`).join("\n")}
 - [All services](${SITE}/services)
+
+## Mumbai to other cities (door to door)
+- [Packers and movers from Mumbai to all over India](${SITE}${ALL_INDIA}): every state covered, with a city list by state, and distances and estimates for ${ROUTES.length} main routes.
+${ROUTES.map(r => `- [Packers and movers from Mumbai to ${r.name}](${SITE}${r.url}): about ${r.km.toLocaleString("en-IN")} km by road. Estimate 1 BHK ${est("1bhk", r.km)}, 2 BHK ${est("2bhk", r.km)}, before GST and insurance; final price after a free site visit.`).join("\n")}
 
 ## Prices
 - [Shifting charges](${SITE}/pricing): local shifting (within about 30 km) 1 RK Rs. 4,000 – 5,000; 1 BHK Rs. 6,000 – 9,000; 2 BHK Rs. 9,000 – 18,000. Longer distances and add-ons cost extra. These are estimates; the final price is confirmed after a free site visit. Instant cost calculator on the page.

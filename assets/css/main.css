@@ -177,7 +177,7 @@ p { color: var(--clr-text-muted); }
 .nav__list { display: flex; gap: .35rem; }
 .nav__link {
   position: relative; display: block;
-  padding: .55rem .95rem; border-radius: var(--radius-full);
+  padding: .55rem .8rem; border-radius: var(--radius-full); white-space: nowrap;
   font-weight: 600; font-size: var(--fs-sm); color: var(--clr-secondary);
   transition: color var(--t-fast), background var(--t-fast);
 }
@@ -488,6 +488,19 @@ textarea.form-control { resize: vertical; min-height: 120px; }
   padding: .3rem .8rem; border-radius: var(--radius-full);
   font-size: var(--fs-xs); font-weight: 700; background: var(--clr-primary-100); color: var(--clr-primary);
 }
+.rate-table { overflow-x: auto; border: 1px solid var(--clr-border); border-radius: var(--radius); background: var(--clr-surface); }
+.rate-table table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.rate-table th, .rate-table td { padding: .85rem 1.1rem; text-align: left; border-bottom: 1px solid var(--clr-border); }
+.rate-table tr:last-child > * { border-bottom: 0; }
+.rate-table thead th { background: var(--clr-secondary); color: #fff; font-weight: 600; white-space: nowrap; }
+.rate-table tbody th { font-weight: 600; color: var(--clr-secondary); }
+.rate-table td { font-variant-numeric: tabular-nums; }
+.rate-table--wide table { min-width: 720px; }
+.rate-table--wide th, .rate-table--wide td { white-space: nowrap; }
+h2 + .rate-table { margin-top: 1rem; }
+.rate-note + p { margin-top: 1.4rem; }
+.rate-table a { color: var(--clr-primary-text); font-weight: 600; }
+.rate-note { margin-top: .9rem; font-size: var(--fs-sm); color: var(--clr-text-muted); }
 
 /* ---- sections.css ---- */
 
@@ -916,8 +929,13 @@ textarea.form-control { resize: vertical; min-height: 120px; }
 
 /* ---- responsive.css ---- */
 
-@media (max-width: 1100px) {
+@media (max-width: 1280px) {
   .nav__phone { display: none; }
+}
+@media (max-width: 1100px) {
+  .nav { gap: 1rem; }
+  .nav__list { gap: 0; }
+  .nav__link { padding-inline: .6rem; }
   .footer__top { grid-template-columns: 1fr 1fr; }
   .grid--4 { grid-template-columns: repeat(2, 1fr); }
   .quick-quote__card { grid-template-columns: repeat(2, 1fr); }

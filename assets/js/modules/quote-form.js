@@ -172,7 +172,7 @@
 
     // Prefill from quick-quote params
     const params = new URLSearchParams(location.search);
-    ["from", "to", "date", "size", "branch"].forEach(k => {
+    ["from", "to", "date", "size", "branch", "distance"].forEach(k => {
       const el = form.querySelector(`[name="${k}"]`);
       if (el && params.get(k)) el.value = params.get(k);
     });

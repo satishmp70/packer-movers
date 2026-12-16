@@ -8,10 +8,13 @@
 (function () {
   const c = KM.config;
 
+  KM.ALL_INDIA = "/packers-and-movers-mumbai-to-all-over-india";
+
   const NAV = [
     { id: "home", label: "Home", href: "/" },
     { id: "about", label: "About Us", href: "/about" },
     { id: "services", label: "Services", href: "/services" },
+    { id: "all-india", label: "All India", href: KM.ALL_INDIA },
     { id: "pricing", label: "Pricing", href: "/pricing" },
     { id: "branches", label: "Branches", href: "/branches" },
     { id: "contact", label: "Contact", href: "/contact" }
@@ -57,7 +60,7 @@
         <ul class="topbar__list">
           <li><a href="mailto:${c.email}"><i class="fa-solid fa-envelope"></i>${c.email}</a></li>
           <li><span><i class="fa-solid fa-clock"></i>${c.hours}</span></li>
-          <li><span><i class="fa-solid fa-location-dot"></i>Mumbai · Thane · Navi Mumbai</span></li>
+          <li><span><i class="fa-solid fa-location-dot"></i>Mumbai to All Over India</span></li>
         </ul>
         ${social ? `<div class="topbar__social">${social}</div>` : `<a class="topbar__call" href="${c.phoneHref}"><i class="fa-solid fa-phone"></i> ${c.phone}</a>`}
       </div>
@@ -91,7 +94,7 @@
       <div class="container footer__top">
         <div class="footer__about">
           <span class="footer__logo">${logo}</span>
-          <p>Konnect Packers And Movers: safe, on-time and affordable shifting in Mumbai, Thane and Navi Mumbai, delivered door to door all over India.</p>
+          <p>Konnect Packers And Movers: safe, on-time and affordable shifting in Mumbai, Thane and Navi Mumbai, and from Mumbai to all over India, door to door.</p>
           ${social ? `<div class="social">${social}</div>` : ""}
         </div>
         <div>
@@ -119,6 +122,11 @@
       <div class="footer__branches container">
         <span><i class="fa-solid fa-map-location-dot"></i> Our branches:</span>
         ${c.branches.map(b => `<a href="/packers-and-movers-${b.id}" title="Packers and movers in ${b.name}">${b.name}</a>`).join("")}
+      </div>
+      <div class="footer__branches container">
+        <span><i class="fa-solid fa-route"></i> Mumbai to:</span>
+        ${c.routes.slice(0, c.footerRoutes).map(([id, n]) => `<a href="/packers-and-movers-mumbai-to-${id}" title="Packers and movers from Mumbai to ${n}">${n}</a>`).join("")}
+        <a href="${KM.ALL_INDIA}">All over India</a>
       </div>
       <div class="footer__bottom">
         <div class="container">

@@ -65,6 +65,23 @@ KM.config = {
   ],
 
   /**
+   * Intercity routes: id + name of every "Mumbai to <city>" page. Shown in the footer.
+   * Page content is in tools/routes-data.js; run the SEO build after changing either.
+   */
+  routes: [
+    ["pune", "Pune"], ["bangalore", "Bangalore"], ["delhi", "Delhi"], ["hyderabad", "Hyderabad"], ["goa", "Goa"],
+    ["ahmedabad", "Ahmedabad"], ["surat", "Surat"], ["vadodara", "Vadodara"], ["nashik", "Nashik"], ["nagpur", "Nagpur"],
+    ["indore", "Indore"], ["jaipur", "Jaipur"], ["chennai", "Chennai"], ["kolkata", "Kolkata"], ["lucknow", "Lucknow"],
+    ["kochi", "Kochi"], ["chandigarh", "Chandigarh"],
+    // the first `footerRoutes` cities are shown in the footer; the rest are linked from the all-India page
+    ["bhopal", "Bhopal"], ["patna", "Patna"], ["varanasi", "Varanasi"], ["aurangabad", "Aurangabad"], ["kolhapur", "Kolhapur"],
+    ["rajkot", "Rajkot"], ["udaipur", "Udaipur"], ["raipur", "Raipur"], ["ranchi", "Ranchi"], ["bhubaneswar", "Bhubaneswar"],
+    ["visakhapatnam", "Visakhapatnam"], ["coimbatore", "Coimbatore"], ["mysore", "Mysore"], ["mangalore", "Mangalore"],
+    ["thiruvananthapuram", "Thiruvananthapuram"], ["dehradun", "Dehradun"], ["ludhiana", "Ludhiana"], ["jammu", "Jammu"], ["guwahati", "Guwahati"]
+  ],
+  footerRoutes: 17,
+
+  /**
    * Quote form: posted to our own server function (api/quote.js), which emails
    * every enquiry to the head office inbox.
    */
