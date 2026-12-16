@@ -366,12 +366,9 @@ function head({ title, desc, url, ogAlt, ld, geo, keywords }) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">
-${keywords ? `  <meta name="keywords" content="${esc(keywords)}">
-` : ""}  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="Konnect Packers And Movers">
   <link rel="canonical" href="${SITE}${url}">
-  <link rel="alternate" hreflang="en-IN" href="${SITE}${url}">
-  <link rel="alternate" hreflang="x-default" href="${SITE}${url}">
 ${geo ? `  <meta name="geo.region" content="IN-MH">
   <meta name="geo.placename" content="${esc(geo.name)}">
   <meta name="geo.position" content="${geo.lat};${geo.lng}">
@@ -511,7 +508,9 @@ for (const a of AREAS) {
   let title = `Packers and Movers in ${N} – Konnect | Call ${fmtTel(tel).slice(4)}`;
   if (title.length > 60) title = `Packers and Movers in ${N} | Konnect, Call ${fmtTel(tel).slice(4)}`.replace(" | Konnect, Call", " – Call");
   let desc = `Konnect ${isHead ? "head office" : "branch"} in ${N}${side}: home & office shifting, packing, bike & car transport in ${a.areas.slice(2, 4).join(", ")} & nearby. Open 24x7. Free quote.`;
-  if (desc.length > 155) desc = desc.replace(" Free quote.", "");
+  if (esc(desc).length > 155) desc = desc.replace(" Free quote.", "");
+  if (esc(desc).length > 155) desc = desc.replace("home & office shifting, packing, bike & car transport", "home, office, bike & car shifting");
+  if (esc(desc).length > 155) desc = desc.replace(" & nearby", "");
   const faq = [
     ...a.faq,
     [`How much do packers and movers charge in ${N}?`, `Charges depend on the volume of goods, distance, floor and lift access. See our price ranges on the pricing page, or call our ${N} ${isHead ? "head office" : "branch"} on ${tel} for a free, exact quote with no hidden charges.`],
@@ -620,8 +619,9 @@ for (const r of ROUTES) {
   if (title.length > 60) title = `Packers and Movers Mumbai to ${N} | Konnect`;
   const extra = r.alt.length ? ` (${r.alt.slice(0, 2).join(", ")})` : "";
   let desc = `Mumbai to ${N}${extra} packers and movers: door-to-door home, office, bike & car shifting. Approx. ${kmTxt(r.km)}. See charges. Call 77759 99941.`;
-  if (desc.length > 160) desc = desc.replace(" See charges.", "");
-  if (desc.length > 160) desc = desc.replace(extra, "");
+  if (desc.length > 155) desc = desc.replace(" See charges.", "");
+  if (desc.length > 155 && extra) desc = desc.replace(extra, "");
+  if (desc.length > 155) desc = desc.replace("door-to-door ", "");
   const faq = [
     [`How much do packers and movers charge from Mumbai to ${N}?`, `As a guide, 1 RK is ${est("1rk", r.km)}, 1 BHK ${est("1bhk", r.km)} and 2 BHK ${est("2bhk", r.km)} for about ${kmTxt(r.km)}, before GST and transit insurance. The final price depends on the goods, floors, lift access and services, and is confirmed after a free site visit.`],
     ...r.faq,
@@ -820,9 +820,18 @@ ${AREAS.map(a => { const b = BRANCH[a.id]; return `- [Packers and movers in ${a.
 ## Common questions
 ${[...SERVICES.flatMap(s => s.faq.slice(0, 2)), ...AREAS.flatMap(a => a.faq.slice(0, 1))].map(([q, a]) => `### ${q}\n${a}`).join("\n\n")}
 
+## Moving Guides
+- [Moving & Shifting Guides Hub](${SITE}/guides): practical guides for Mumbai home, office and vehicle relocation.
+- [Mumbai Shifting Charges Guide](${SITE}/mumbai-shifting-charges-guide): 1 RK, 1 BHK and 2 BHK cost breakdown, distance tiers, GST and transit insurance.
+- [Mumbai Society Moving Checklist](${SITE}/mumbai-society-moving-checklist): society NOC, lift booking, packing prep and moving-day checklist.
+- [How to Verify Packers and Movers](${SITE}/how-to-verify-packers-and-movers): practical checks for quotes, GST bills, physical offices and transit insurance.
+- [Car & Bike Transport Guide](${SITE}/car-and-bike-transport-guide): RC, insurance, PUC, fuel level and carrier preparation for India moves.
+
 ## Company
 - [About us](${SITE}/about)
 - [Contact and free quote](${SITE}/contact)
+- [Privacy policy](${SITE}/privacy-policy)
+- [Terms and conditions](${SITE}/terms-and-conditions)
 `;
 fs.writeFileSync("llms.txt", llms);
 console.log("llms.txt");

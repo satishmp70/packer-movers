@@ -5,3 +5,4 @@ node_modules/
 # Markdown docs and audit reports (not part of the website)
 *.md
 SEO_AUDIT/
+SEO_REPORTS/

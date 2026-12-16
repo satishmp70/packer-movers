@@ -31,7 +31,7 @@
             const inner = document.createElement("span");
             inner.textContent = word;
             if (!isText) inner.className = node.className;
-            inner.style.setProperty("--d", (0.35 + i++ * 0.08) + "s");
+            inner.style.setProperty("--d", (i++ * 0.04) + "s");
             outer.appendChild(inner);
             line.appendChild(outer);
             line.appendChild(document.createTextNode(" "));

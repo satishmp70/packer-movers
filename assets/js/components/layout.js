@@ -101,6 +101,9 @@
           <h3>Quick Links</h3>
           <ul class="footer__links">
             ${NAV.map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join("")}
+            <li><a href="/guides">Moving Guides</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
           </ul>
         </div>
         <div>
