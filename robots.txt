@@ -18,4 +18,4 @@ User-agent: Applebot-Extended
 Allow: /
 Disallow: /404
 
-Sitemap: https://konnectpackers.com/sitemap.xml
+Sitemap: https://konnectmoversandpackers.com/sitemap.xml

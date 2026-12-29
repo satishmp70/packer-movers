@@ -1,7 +1,7 @@
 # Konnect Packers And Movers — Website
 
 A static, multi-page site for **Konnect Packers And Movers** (Mumbai, Thane, Navi Mumbai), built with plain HTML, CSS and JavaScript. It needs no build step.
-The content, logo, contact details and branches come from konnectpackers.com.
+The content, logo, contact details and branches come from konnectmoversandpackers.com.
 
 ## Run it
 Double-click `index.html`, or for the best experience serve the folder:
@@ -37,7 +37,7 @@ assets/
 │   ├── modules/quote-form.js   Multi-step form + validation
 │   └── main.js                 Boots everything
 └── images/
-    ├── logo.png                 Official logo (from konnectpackers.com)
+    ├── logo.png                 Official logo (from konnectmoversandpackers.com)
     ├── favicon/                 Official favicons
     ├── truck.svg
     └── illustrations/           home-shifting, packing, loading, office, vehicle

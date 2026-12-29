@@ -1,6 +1,6 @@
 /**
  * Site configuration — single source of truth for business details.
- * Content taken from konnectpackers.com. Edit here and every page
+ * Content taken from konnectmoversandpackers.com. Edit here and every page
  * (header, footer, branches list, 3D map) updates automatically.
  */
 window.KM = window.KM || {};
@@ -13,7 +13,7 @@ KM.config = {
   phoneHref: "tel:+917775999941",
   whatsapp: "917775999941",
   email: "konnectpackersheadoffice@gmail.com",
-  website: "www.konnectpackers.com",
+  website: "www.konnectmoversandpackers.com",
   hours: "Office Hours: 24 Hours",
   address: "Shop No. 05, Puja Pushp CHS, Deepak Hospital Road, Near Orange Hospital, Near Tapovan Vidhyalay, Indralok Phase 4, Panchamratna Park, Mira Road East, Mira Bhayandar, Maharashtra 401105",
 
