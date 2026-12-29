@@ -736,23 +736,6 @@ for (const r of ROUTES) {
     "We pack at your home in Mumbai, Thane or Navi Mumbai and deliver to your door in any state. Homes, offices, bikes and cars.",
     [["Home", "/"], ["Mumbai to All India"]]) + `
 
-    <section class="section">
-      <div class="container">
-        <div class="section-head" data-reveal="up">
-          <span class="eyebrow"><i class="fa-solid fa-indian-rupee-sign"></i> Routes and charges</span>
-          <h2>Mumbai to Major Cities: <span class="text-gradient">Distance and Cost</span></h2>
-          <p>Choose your city for the local details, or call us if it is not in the list. We deliver all over India.</p>
-        </div>
-        <div class="rate-table rate-table--wide" tabindex="0" role="region" aria-label="Distance and cost by route"><table>
-          <thead><tr><th scope="col">Route</th><th scope="col">Distance</th><th scope="col">1 RK</th><th scope="col">1 BHK</th><th scope="col">2 BHK</th></tr></thead>
-          <tbody>
-            ${ROUTES.map(r => `<tr><th scope="row"><a href="${r.url}">Mumbai to ${esc(r.name)}</a></th><td>${kmTxt(r.km)}</td><td>${est("1rk", r.km)}</td><td>${est("1bhk", r.km)}</td><td>${est("2bhk", r.km)}</td></tr>`).join("\n            ")}
-          </tbody>
-        </table></div>
-        <p class="rate-note">Distances are approximate. ${ESTIMATE_NOTE}</p>
-      </div>
-    </section>
-
     <section class="section section--alt">
       <div class="container">
         <div class="section-head" data-reveal="up">
